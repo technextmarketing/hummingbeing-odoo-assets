@@ -320,7 +320,7 @@
     '/event-intro-tre-singapore-2027': 14, '/event-shaking-to-shaping-singapore': 15, '/event-tre-module1-lisbon': 16,
     '/event-tre-certification-lisbon': 17, '/event-tre-module1-online-scotland': 18, '/event-certification-2027': 6,
     '/event-certification-2027-foundational': 6, '/event-certification-2027-growth': 6, '/event-certification-2027-refresher': 6 };
-  var tok = null, wid = null, box = null, waiters = [], asking = false, used = false;
+  var tok = null, wid = null, box = null, panel = null, waiters = [], asking = false, used = false;
   function hasForm() { return !!document.querySelector('form.tn-lead-form, #contact-form, #reg-config, form input[type=email]'); }
   function gotToken(t) { tok = t; var w = waiters; waiters = []; w.forEach(function (f) { f(t); }); }
   function render() {
@@ -337,14 +337,30 @@
     else if (f) { box.style.cssText = SHUT; f.appendChild(box); }
     else { SHUT = 'position:fixed;left:12px;bottom:12px;z-index:2147483000;height:0;overflow:hidden'; OPEN = 'position:fixed;left:12px;bottom:12px;z-index:2147483000';
       box.style.cssText = SHUT; document.body.appendChild(box); }
-    try {
-      /* 2 Dec 2026: no fixed action - Odoo's newsletter sign-up refused tokens made for 'website_form' ("Suspicious activity") */
-      wid = window.turnstile.render(box, { sitekey: SITEKEY, appearance: 'interaction-only',
-        callback: gotToken, 'expired-callback': function () { tok = null; },
-        'error-callback': function () { tok = null; },
-        'before-interactive-callback': function () { asking = true; box.style.cssText = OPEN; },
-        'after-interactive-callback': function () { asking = false; box.style.cssText = SHUT; } });
-    } catch (e) { wid = null; }
+    /* 2 Dec 2026 (owner: fix /book): some pages (Book a Session, event registrations) hide their form the moment it is
+       sent, so a "Verify you are human" box asked for after that sat inside a hidden form and nobody could tick it.
+       When Cloudflare asks and the box cannot be seen, the check moves to a small card at the bottom of the screen. */
+    var OPTS = { sitekey: SITEKEY, appearance: 'interaction-only',   /* 2 Dec 2026: no fixed action (newsletter refused 'website_form' tokens) */
+      callback: gotToken, 'expired-callback': function () { tok = null; },
+      'error-callback': function () { tok = null; },
+      'before-interactive-callback': function () {
+        asking = true; box.style.cssText = OPEN;
+        if (panel && panel.contains(box)) panel.style.display = '';
+        else if (!box.getClientRects().length) setTimeout(moveOut, 0);
+      },
+      'after-interactive-callback': function () { asking = false; box.style.cssText = SHUT; if (panel) panel.style.display = 'none'; } };
+    function moveOut() {
+      if (panel || !window.turnstile) return;
+      try { window.turnstile.remove(wid); } catch (e) {}
+      panel = document.createElement('div'); panel.id = 'hb-ts-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Security check');
+      panel.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483001;width:max-content;max-width:calc(100vw - 32px);background:#fff;color:#1d2433;border-radius:12px;padding:14px 16px 10px;font-size:14px;line-height:1.5;box-shadow:0 12px 40px rgba(0,0,0,.3)';
+      panel.innerHTML = '<p style="margin:0 0 8px;max-width:320px">One last step: please tick the box so your details reach Isabelle.</p>';
+      box = document.createElement('div'); box.className = 'hb-ts';
+      SHUT = 'max-width:100%;overflow:hidden'; OPEN = SHUT; box.style.cssText = SHUT;
+      panel.appendChild(box); document.body.appendChild(panel);
+      try { wid = window.turnstile.render(box, OPTS); } catch (e) { wid = null; }
+    }
+    try { wid = window.turnstile.render(box, OPTS); } catch (e) { wid = null; }
   }
   function loadTs() {
     if (window.turnstile) { render(); return; }
