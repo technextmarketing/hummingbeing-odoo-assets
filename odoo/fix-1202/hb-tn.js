@@ -325,7 +325,8 @@
     else { SHUT = 'position:fixed;left:12px;bottom:12px;z-index:2147483000;height:0;overflow:hidden'; OPEN = 'position:fixed;left:12px;bottom:12px;z-index:2147483000';
       box.style.cssText = SHUT; document.body.appendChild(box); }
     try {
-      wid = window.turnstile.render(box, { sitekey: SITEKEY, appearance: 'interaction-only', action: 'website_form',
+      /* 2 Dec 2026: no fixed action - Odoo's newsletter sign-up refused tokens made for 'website_form' ("Suspicious activity") */
+      wid = window.turnstile.render(box, { sitekey: SITEKEY, appearance: 'interaction-only',
         callback: gotToken, 'expired-callback': function () { tok = null; },
         'error-callback': function () { tok = null; },
         'before-interactive-callback': function () { box.style.cssText = OPEN; },
