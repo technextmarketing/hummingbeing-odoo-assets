@@ -1,0 +1,197 @@
+/* TRE in Singapore - Discovery Call booking (Odoo appointment type 5, website 3 only).
+   Loaded only on /appointment/5 pages and its /calendar/view confirmation page (view trex.appointment_brand).
+   Brand (trex.css): navy #1c3d7a / deep #132b56 / ink #0f1f3d, orange #e08a2e / #c4741d, gold #c9a45c,
+   blue tint #f4f7fc, cream #faf6ef, Plus Jakarta Sans headings + buttons, Inter text, pill buttons. TechNext, 2 Dec 2026. */
+:root{--trap-navy:#1c3d7a;--trap-deep:#132b56;--trap-ink:#0f1f3d;--trap-blue:#2a63a8;--trap-tint:#f4f7fc;--trap-soft:#e7eef8;
+--trap-orange:#e08a2e;--trap-orange-d:#c4741d;--trap-gold:#c9a45c;--trap-cream:#faf6ef;--trap-text:#1b2536;--trap-text2:#3a4657;
+--trap-mute:#5f6b7d;--trap-line:#e4dfd6;--trap-line2:rgba(28,61,122,.16);--trap-red:#b9412f;--trap-ease:cubic-bezier(.16,1,.3,1);
+--trap-head:"Plus Jakarta Sans","Plus Jakarta Sans Fallback",Inter,system-ui,sans-serif;
+--trap-body:Inter,"Inter Fallback",system-ui,-apple-system,"Segoe UI",sans-serif}
+
+/* ---------- hero band (server markup: .trap-hero) - same navy gradient as the site's page heroes ---------- */
+.trap-hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:56px 20px 34px;font-family:var(--trap-body);
+  background:radial-gradient(60% 80% at 82% 20%,rgba(201,164,92,.18),transparent 60%),linear-gradient(120deg,var(--trap-ink),var(--trap-navy) 55%,#4b5f8a 100%)}
+.trap-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(176deg,transparent 0 22px,rgba(255,255,255,.045) 22px 23px)}
+.trap-hero > *{position:relative}
+.trap-hero .trap-eyebrow{display:inline-block;margin:0 0 14px;padding:6px 12px;border:1px solid rgba(201,164,92,.5);border-radius:999px;
+  font:700 12px/1.2 var(--trap-head);letter-spacing:.08em;text-transform:uppercase;color:#f3e8d2}
+.trap-hero h1{margin:0 auto 12px;max-width:18ch;font:700 clamp(30px,4.4vw,46px)/1.1 var(--trap-head);letter-spacing:-.025em;color:#fff}
+.trap-hero h1 em{font-style:normal;color:var(--trap-orange);white-space:nowrap}
+.trap-hero p{margin:0 auto;max-width:580px;font-size:16px;line-height:1.65;color:#dbe3f1}
+.trap-steps{list-style:none;display:flex;justify-content:center;gap:8px;margin:24px auto 0;padding:0;flex-wrap:wrap}
+.trap-steps li{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1px solid rgba(255,255,255,.2);border-radius:999px;
+  font:600 13px/1 var(--trap-head);color:rgba(255,255,255,.66)}
+.trap-steps li b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.38);font-size:12px}
+.trap-steps li.is-done{color:rgba(255,255,255,.88)}
+.trap-steps li.is-done b{background:rgba(224,138,46,.2);border-color:var(--trap-orange);color:#f6c48c}
+.trap-steps li.is-on{color:#fff;border-color:var(--trap-orange);background:rgba(224,138,46,.16)}
+.trap-steps li.is-on b{background:var(--trap-orange);border-color:var(--trap-orange);color:#fff}
+
+/* ---------- page ground + cards ---------- */
+#wrapwrap .o_wappointment_wrap{background:var(--trap-tint);font-family:var(--trap-body);color:var(--trap-text2);padding:30px 0 60px}
+#wrapwrap .o_wappointment_wrap > .container-lg,#wrapwrap .o_wappointment_wrap > .container{max-width:1180px}
+#wrapwrap .o_wappointment_wrap .row.g-0.my-4{margin-top:0!important;margin-bottom:0!important;align-items:flex-start}
+#wrapwrap .o_wappointment_wrap .o_appointment_info,
+#wrapwrap .o_wappointment_wrap .o_appointment_attendee_form,
+#wrapwrap .o_wappointment_wrap .o_appointment_validation_details > .col-md-8{
+  background:#fff;border:1px solid var(--trap-line2);border-radius:16px;box-shadow:0 1px 2px rgba(19,43,86,.05),0 4px 14px rgba(19,43,86,.06);padding:clamp(20px,3.4vw,36px)}
+#wrapwrap .o_wappointment_wrap .col-md-8.pe-md-5{padding-right:0!important}
+@media (min-width:768px){
+  #wrapwrap .o_wappointment_wrap .col-md-8.pe-md-5,#wrapwrap .o_wappointment_wrap .col-12.col-md-8.pe-md-5{width:calc(66.666% - 12px);margin-right:24px}
+  #wrapwrap .o_wappointment_wrap .o_appointment_details_column{width:calc(33.333% - 12px)}
+}
+#wrapwrap .o_wappointment_wrap h1,#wrapwrap .o_wappointment_wrap h2,#wrapwrap .o_wappointment_wrap h3,#wrapwrap .o_wappointment_wrap h4,#wrapwrap .o_wappointment_wrap h5,
+#wrapwrap .o_wappointment_wrap .h4{font-family:var(--trap-head);color:var(--trap-navy);letter-spacing:-.015em}
+#wrapwrap .o_wappointment_wrap .o_appointment_info > .o_wappointment_type_options > h1{display:none}
+.trap-card-h{margin:0 0 4px;font:700 22px/1.25 var(--trap-head);color:var(--trap-navy)}
+.trap-card-sub{margin:0 0 18px;font-size:14.5px;line-height:1.6;color:var(--trap-mute)}
+.trap-sec{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font:700 16px/1.2 var(--trap-head);color:var(--trap-navy)}
+.trap-sec b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--trap-soft);color:var(--trap-navy);font:700 12px/1 var(--trap-head)}
+
+/* labels */
+#wrapwrap .o_wappointment_wrap .o_appointment_calendar label.h6,
+#wrapwrap .o_wappointment_wrap #slotsList > .h6,
+#wrapwrap .o_appointment_attendee_form .form-label,
+#wrapwrap .o_appointment_attendee_form label.fw-normal{display:block;margin:0 0 7px;font:700 13px/1.3 var(--trap-head);color:var(--trap-navy)}
+
+/* ---------- step 1: date picker ---------- */
+#wrapwrap .o_wappointment_wrap .o_appointment_calendar .row.mb-2 .col-sm-6{margin-top:0!important}
+#wrapwrap .o_wappointment_wrap button[name=dateDropdownBtn]{min-height:48px;border:1px solid var(--trap-line);border-radius:10px;background-color:#fff;color:var(--trap-navy);font:600 15px/1.3 var(--trap-body)!important;padding:10px 40px 10px 14px}
+#wrapwrap .o_wappointment_wrap #calendar{border:1px solid var(--trap-line2)!important;border-radius:14px!important;background:#fff!important;overflow:hidden}
+#wrapwrap .o_wappointment_wrap #calendarHeader{border-bottom:1px solid var(--trap-line2)!important;padding:14px 16px!important;background:var(--trap-tint)}
+#wrapwrap .o_wappointment_wrap .o_appointment_month_name{font-size:19px;font-weight:700}
+#wrapwrap .o_wappointment_wrap .o_js_calendar_navigate{width:38px;height:38px;border-radius:50%;border:1px solid var(--trap-line2);background:#fff;color:var(--trap-navy);display:grid;place-items:center;padding:0}
+#wrapwrap .o_wappointment_wrap .o_js_calendar_navigate:hover{border-color:var(--trap-navy);background:var(--trap-soft)}
+#wrapwrap .o_wappointment_wrap #calendar table{border-collapse:separate;border-spacing:0}
+#wrapwrap .o_wappointment_wrap #calendar th,#wrapwrap .o_wappointment_wrap #calendar thead td{font:700 12px/1 var(--trap-head);color:var(--trap-mute);padding:14px 0 6px}
+#wrapwrap .o_wappointment_wrap #calendar td{background:transparent!important;color:var(--trap-navy)}
+#wrapwrap .o_wappointment_wrap #calendar td.o_weekend{background:transparent!important}
+#wrapwrap .o_wappointment_wrap #calendar .o_day_wrapper:not(.d-none){border-radius:10px!important;font:600 15px/1 var(--trap-body);min-height:42px;display:flex!important;align-items:center;justify-content:center;margin:4px!important;padding:0!important;position:relative}
+#wrapwrap .o_wappointment_wrap #calendar .o_day_wrapper.opacity-50{color:#9aa4b3;opacity:1!important}
+#wrapwrap .o_wappointment_wrap #calendar .o_slot_day{background:var(--trap-soft)!important;border:1px solid rgba(28,61,122,.18)!important;color:var(--trap-navy)!important;font-weight:700;
+  transition:background-color .18s var(--trap-ease),border-color .18s var(--trap-ease),transform .14s var(--trap-ease)}
+#wrapwrap .o_wappointment_wrap #calendar .o_slot_day:hover{border-color:var(--trap-navy)!important;background:#dbe5f4!important}
+#wrapwrap .o_wappointment_wrap #calendar .o_slot_day:active{transform:scale(.96)}
+#wrapwrap .o_wappointment_wrap #calendar .o_slot_day.active{background:var(--trap-navy)!important;border-color:var(--trap-navy)!important;color:#fff!important;box-shadow:0 6px 16px rgba(19,43,86,.25)}
+#wrapwrap .o_wappointment_wrap #calendar td.o_today .o_day_wrapper::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--trap-orange)}
+#wrapwrap .o_wappointment_wrap #calendar .o_slot_day.active::after{background:#fff}
+/* times */
+#wrapwrap .o_wappointment_wrap #slotsList{margin-top:6px}
+#wrapwrap .o_wappointment_wrap .o_slots_list{gap:8px!important}
+#wrapwrap .o_wappointment_wrap .o_slot_hours{min-height:46px;border:1px solid var(--trap-line2)!important;border-radius:999px;background:#fff;color:var(--trap-navy)!important;font:600 14.5px/1 var(--trap-head);
+  transition:background-color .18s var(--trap-ease),border-color .18s var(--trap-ease),transform .14s var(--trap-ease)}
+#wrapwrap .o_wappointment_wrap .o_slot_hours:hover{border-color:var(--trap-navy)!important;background:var(--trap-soft)}
+#wrapwrap .o_wappointment_wrap .o_slot_hours:active{transform:scale(.97)}
+#wrapwrap .o_wappointment_wrap .o_slot_hours.active{background:var(--trap-navy)!important;border-color:var(--trap-navy)!important;color:#fff!important}
+
+/* ---------- buttons (TRE orange pill, as "Book a call") ---------- */
+#wrapwrap .o_wappointment_wrap .btn-primary,
+#wrapwrap .o_wappointment_wrap button[name=submitSlotInfoSelected]{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border:0;border-radius:999px;
+  background:var(--trap-orange)!important;color:#fff!important;font:700 15px/1 var(--trap-head)!important;letter-spacing:0;text-transform:none;box-shadow:0 14px 26px -14px rgba(15,31,61,.6);
+  transition:background-color .2s var(--trap-ease),transform .14s var(--trap-ease),opacity .2s}
+#wrapwrap .o_wappointment_wrap .btn-primary:hover{background:var(--trap-orange-d)!important;transform:translateY(-1px)}
+#wrapwrap .o_wappointment_wrap .btn-primary:active{transform:scale(.97)}
+#wrapwrap .o_wappointment_wrap .btn-primary::after{content:"";width:15px;height:15px;flex:0 0 auto;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+#wrapwrap .o_wappointment_wrap .btn-primary.btn-sm::after,#wrapwrap .o_wappointment_wrap .o_appointment_copy_link::after{display:none}
+#wrapwrap .o_wappointment_wrap .btn-primary.disabled,#wrapwrap .o_wappointment_wrap .btn-primary:disabled,
+#wrapwrap .o_wappointment_wrap .gdpr-locked{opacity:.45!important;cursor:not-allowed!important;filter:grayscale(.35);box-shadow:none;transform:none!important}
+#wrapwrap .o_wappointment_wrap button:focus-visible,#wrapwrap .o_wappointment_wrap a:focus-visible,#wrapwrap .o_wappointment_wrap .o_day_wrapper:focus-visible{outline:3px solid var(--trap-orange);outline-offset:3px}
+
+/* ---------- right column ---------- */
+#wrapwrap .o_appointment_details_column_inner{gap:16px}
+.trap-isa{background:#fff;border:1px solid var(--trap-line2);border-radius:16px;padding:24px 22px 22px;text-align:center;box-shadow:0 1px 2px rgba(19,43,86,.05),0 4px 14px rgba(19,43,86,.06)}
+.trap-isa img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:3px solid #fff;box-shadow:0 0 0 2px var(--trap-gold);margin:0 auto 12px;display:block}
+#wrapwrap .trap-isa h3{margin:0;font:700 18px/1.3 var(--trap-head);color:var(--trap-navy)}
+.trap-isa .trap-role{margin:6px 0 12px;font:600 13px/1.4 var(--trap-head);color:var(--trap-orange-d)}
+.trap-isa p.trap-isa-t{margin:0;padding-top:12px;border-top:1px solid var(--trap-line);font-size:14px;line-height:1.6;color:var(--trap-text2)}
+.trap-facts{background:#fff;border:1px solid var(--trap-line2);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(19,43,86,.05)}
+#wrapwrap .o_appointment_details_column .trap-facts .oi,#wrapwrap .o_appointment_details_column .trap-facts .fa{color:var(--trap-orange)!important;background:transparent!important}
+#wrapwrap .o_appointment_details_column .trap-facts .h6{display:none}
+#wrapwrap .o_appointment_details_column .trap-facts span,#wrapwrap .o_appointment_details_column .trap-facts .fw-semibold{font-weight:600;color:var(--trap-navy)}
+#wrapwrap .o_appointment_details_column .o_appointment_intro{margin-top:12px!important;padding-top:12px;border-top:1px solid var(--trap-line);font-size:13.5px;line-height:1.55;color:var(--trap-mute)}
+#wrapwrap .o_appointment_details_column .o_appointment_intro p{margin:0}
+#wrapwrap .o_appointment_details_column .trap-facts h4{margin:0 0 12px;font:700 18px/1.3 var(--trap-head);color:var(--trap-navy)}
+.trap-wa{background:radial-gradient(90% 120% at 100% 0%,rgba(201,164,92,.22),transparent 60%),linear-gradient(120deg,var(--trap-ink),var(--trap-navy));color:#fff;border-radius:16px;padding:22px}
+#wrapwrap .trap-wa h3{margin:0 0 6px;font:700 18px/1.3 var(--trap-head);color:#fff!important}
+.trap-wa p{margin:0 0 14px;font-size:14px;line-height:1.55;color:#dbe3f1}
+.trap-wa a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--trap-orange);color:#fff!important;font:700 14px/1 var(--trap-head);text-decoration:none}
+.trap-wa a:hover{background:var(--trap-orange-d)}
+
+/* ---------- step 2: your details ---------- */
+#wrapwrap .o_appointment_attendee_form{margin-top:0}
+#wrapwrap .o_wappointment_wrap .o_appointment .d-sm-flex.mb-3{display:none!important} /* native "Your details" + "Already have an account? Sign in" */
+#wrapwrap .o_wappointment_wrap .o_appointment .small.mb-4.d-sm-none{background:var(--trap-soft);border-radius:12px;padding:12px 14px;color:var(--trap-navy)}
+#wrapwrap .o_appointment_attendee_form > .row{margin:0}
+#wrapwrap .o_appointment_attendee_form form.appointment_submit_form{padding:0;row-gap:16px!important}
+#wrapwrap .o_appointment_attendee_form .form-control,#wrapwrap .o_appointment_attendee_form .form-select{min-height:48px;border:1px solid var(--trap-line);border-radius:10px;background-color:#fff;
+  color:var(--trap-text);font:400 16px/1.4 var(--trap-body);padding:.85rem 1rem;box-shadow:none;caret-color:var(--trap-orange);transition:border-color .2s,box-shadow .2s}
+#wrapwrap .o_appointment_attendee_form textarea.form-control{min-height:110px;resize:vertical}
+#wrapwrap .o_appointment_attendee_form .form-control:hover,#wrapwrap .o_appointment_attendee_form .form-select:hover{border-color:rgba(28,61,122,.35)}
+#wrapwrap .o_appointment_attendee_form .form-control:focus,#wrapwrap .o_appointment_attendee_form .form-select:focus{border-color:var(--trap-navy);box-shadow:0 0 0 4px rgba(28,61,122,.12);outline:none}
+#wrapwrap .o_appointment_attendee_form .form-control::placeholder{color:#9aa4b3}
+#wrapwrap .o_appointment_attendee_form .trap-req{color:var(--trap-orange-d);font-style:normal}
+.trap-prog{display:flex;align-items:center;gap:12px;margin:0 0 4px;font:600 12.5px/1 var(--trap-head);color:var(--trap-mute)}
+.trap-prog i{flex:1;height:5px;border-radius:5px;background:var(--trap-soft);overflow:hidden;position:relative}
+.trap-prog i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--trap-orange);border-radius:5px;transition:width .3s var(--trap-ease)}
+/* consent boxes (appointment questions) - same look as the site's consent box */
+#wrapwrap .o_appointment_attendee_form .trap-consent{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:1px solid var(--trap-line2);border-radius:14px;background:var(--trap-tint)}
+#wrapwrap .o_appointment_attendee_form .trap-consent > div{margin:0}
+#wrapwrap .o_appointment_attendee_form .trap-consent .form-label{display:none}
+#wrapwrap .o_appointment_attendee_form .trap-consent .checkbox-group{display:block!important}
+#wrapwrap .o_appointment_attendee_form .trap-consent .checkbox.form-check{padding:0;margin:0;width:100%}
+#wrapwrap .o_appointment_attendee_form .trap-consent .checkbox label{display:flex;gap:11px;align-items:flex-start;cursor:pointer;margin:0;font:400 13.5px/1.55 var(--trap-body);color:var(--trap-text2)}
+#wrapwrap .o_appointment_attendee_form .trap-consent .trap-cb-t{flex:1;min-width:0}
+#wrapwrap .o_appointment_attendee_form .trap-consent .form-check-input{flex:0 0 auto;float:none;width:19px;height:19px;margin:1px 0 0;border:1.5px solid #9aa4b3;border-radius:5px;cursor:pointer}
+#wrapwrap .o_appointment_attendee_form .trap-consent .form-check-input:checked{background-color:var(--trap-navy);border-color:var(--trap-navy)}
+#wrapwrap .o_appointment_attendee_form .trap-consent .form-check-input:focus{box-shadow:0 0 0 3px rgba(28,61,122,.2);border-color:var(--trap-navy)}
+#wrapwrap .o_appointment_attendee_form .trap-consent a{color:var(--trap-navy)!important;font-weight:600;text-decoration:underline}
+#wrapwrap .o_appointment_attendee_form .trap-consent .form-text{margin:10px 0 0;padding-left:30px;font-size:12px;line-height:1.55;color:var(--trap-mute)}
+#wrapwrap .o_appointment_attendee_form .trap-consent .form-text p{margin:0}
+.trap-err{margin:0;color:var(--trap-red);font:600 13px/1.4 var(--trap-head)}
+#wrapwrap .o_appointment_attendee_form .o_appointment_form_confirm_btn{width:100%}
+.trap-fine{margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--trap-mute)}
+
+/* ---------- step 3: confirmation ---------- */
+#wrapwrap .o_wappointment_wrap.py-4{padding-top:30px!important}
+#wrapwrap .o_appointment_validation_details{margin:0}
+#wrapwrap .o_appointment_validation_details > .col-md-4{padding-left:0}
+@media (min-width:768px){#wrapwrap .o_appointment_validation_details > .col-md-8{width:calc(66.666% - 12px);margin-right:24px}#wrapwrap .o_appointment_validation_details > .col-md-4{width:calc(33.333% - 12px)}}
+#wrapwrap .o_appointment_validation_details h2{font:700 clamp(26px,3.4vw,34px)/1.15 var(--trap-head)}
+#wrapwrap .o_appointment_validation_details h2 .oi,#wrapwrap .o_appointment_validation_details h2 .fa{color:var(--trap-orange)!important}
+#wrapwrap .o_appointment_validation_details h4{font:400 17px/1.4 var(--trap-body);color:var(--trap-mute)}
+#wrapwrap .o_appointment_validation_details .o_appointment_validation_icon{color:var(--trap-orange)!important}
+#wrapwrap .o_appointment_validation_details .fw-semibold{color:var(--trap-navy)}
+#wrapwrap .o_appointment_add_to_calendar_btns .btn{min-height:46px;border:1px solid var(--trap-line2);border-radius:999px;font:600 14px/1 var(--trap-head);color:var(--trap-navy)}
+#wrapwrap .o_appointment_add_to_calendar_btns .btn:hover{border-color:var(--trap-navy);background:var(--trap-soft)!important}
+#wrapwrap .o_appointment_validation_details > .col-md-4 > div{background:#fff;border:1px solid var(--trap-line2);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(19,43,86,.05)}
+#wrapwrap .o_appointment_validation_details > .col-md-4 > div.border-top{border-top:1px solid var(--trap-line2)!important;padding-top:20px!important}
+#wrapwrap .o_appointment_validation_details > .col-md-4 h5{font:700 17px/1.3 var(--trap-head);color:var(--trap-navy)}
+#wrapwrap .o_appointment_validation_details > .col-md-4 .btn{min-height:44px;border-radius:999px;font:600 14px/1 var(--trap-head)}
+#wrapwrap .o_appointment_validation_details > .col-md-4 .btn-light{background:#fff;border:1px solid var(--trap-line2);color:var(--trap-navy)}
+#wrapwrap .o_appointment_validation_details > .col-md-4 .btn-danger{background:#fff;border:1px solid rgba(185,65,47,.4);color:var(--trap-red)}
+#wrapwrap .o_appointment_validation_details > .col-md-4 .btn-danger:hover{background:#fbf0ee}
+.trap-next{margin:0;padding:18px 20px;border-radius:14px;background:var(--trap-tint);border:1px solid var(--trap-line2);list-style:none;display:grid;gap:12px}
+.trap-next li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.55;color:var(--trap-text2)}
+.trap-next li b{flex:0 0 auto;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--trap-navy);color:#fff;font:700 12px/1 var(--trap-head)}
+.trap-next a{color:var(--trap-navy);font-weight:600}
+.trap-nextbox{margin:22px 0}
+.trap-next-h{margin:0 0 10px;font:700 18px/1.3 var(--trap-head);color:var(--trap-navy)}
+
+/* ---------- phone ---------- */
+@media (max-width:767px){
+  .trap-hero{padding:34px 16px 24px}
+  .trap-hero p{font-size:15px}
+  .trap-steps{gap:6px;margin-top:18px}
+  .trap-steps li{padding:5px 10px 5px 5px;font-size:12px}
+  .trap-steps li span{display:none}
+  .trap-steps li.is-on span{display:inline}
+  #wrapwrap .o_wappointment_wrap{padding:16px 0 40px}
+  #wrapwrap .o_wappointment_wrap > .container-lg,#wrapwrap .o_wappointment_wrap > .container{padding-left:16px;padding-right:16px}
+  #wrapwrap .o_wappointment_wrap .o_appointment_details_column{margin-top:16px!important}
+  #wrapwrap .o_wappointment_wrap #calendar .o_day_wrapper:not(.d-none){min-height:38px;margin:2px!important;font-size:14px}
+  #wrapwrap .o_appointment_validation_details > .col-md-4{margin-top:16px}
+}
+@media (prefers-reduced-motion:reduce){#wrapwrap .o_wappointment_wrap *{transition:none!important}}

@@ -397,7 +397,8 @@
       codeMatches(data.discount_code).then(function (disc) {
         var s = { name: data.name, code: !!data.discount_code, disc: disc };
         /* wait for the send, at most ~1.5 s on auto-redirect events (keepalive carries a slower send) */
-        var wait = AUTO ? Promise.race([sent, new Promise(function (r) { setTimeout(function () { r('slow'); }, 1500); })]) : sent;
+        /* 2 Dec 2026: wait for Odoo to save the lead (up to 8 s; the spam check may still be getting its token) before moving on */
+        var wait = AUTO ? Promise.race([sent, new Promise(function (r) { setTimeout(function () { r('slow'); }, 8000); })]) : sent;
         return wait.then(function (res) {
           if (res === 'fail') { failed(s); return; }
           setSaved(s); form.reset(); showPay(s, true, AUTO);
@@ -1034,6 +1035,22 @@
     var name = nm ? nm.value : '', phone = ph ? ph.value : '';
     return !!(hp && hp.value) || Date.now() - LOADED < 3000 || /https?:|www\.|\.com\b/i.test(name + ' ' + phone) || /[^0-9+()\-.\s]/.test(phone);
   }
+  /* 2 Dec 2026 (owner: "same fix as HummingBeing"): after the thank-you only the thank-you shows - the emptied form and its
+     greyed button are hidden (style.display, as the site CSS can beat the hidden attribute), with a "Send another message" link */
+  function sentView(form, keep, again) {
+    var hid = [];
+    Array.prototype.forEach.call(form.children, function (c) { if (c !== keep && c.style.display !== 'none') { hid.push(c); c.style.display = 'none'; } });
+    var a = document.createElement('p'); a.className = 'form-again'; a.style.margin = '.8rem 0 0';
+    a.innerHTML = '<button type="button" style="background:none;border:0;padding:0;color:#1c3d7a;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer">' + (again || 'Send another message') + '</button>';
+    keep.parentNode.insertBefore(a, keep.nextSibling);
+    a.querySelector('button').addEventListener('click', function () {
+      hid.forEach(function (c) { c.style.display = ''; }); a.remove(); keep.classList.remove('show');
+      var f = form.querySelector('input:not([type=hidden]):not([name=_honey])'); if (f) { try { f.focus(); } catch (e) {} }
+    });
+    try { keep.setAttribute('tabindex', '-1'); keep.style.outline = 'none'; keep.focus({ preventScroll: true }); } catch (e) {}
+    var r = keep.getBoundingClientRect(); if (r.top < 90 || r.bottom > window.innerHeight) keep.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  window.__treSentView = sentView;
   function initForm(form) {
     var success = $('.form-success', form), btn = $('button[type="submit"]', form), label = btn.textContent;
     var to = form.getAttribute('data-mailto') || ('bonjour' + '@' + 'bhdasia.com');
@@ -1058,6 +1075,7 @@
             form.reset();
             success.innerHTML = 'Thank you — your message is on its way to Isabelle, who replies within 1–2 working days. For anything urgent, ' + WA + '.';
             success.classList.add('show');
+            sentView(form, success);
           })
           .catch(function () {
             note(form, 'form-fail', 'Sorry — the form could not send your message just now. <a href="' + esc(mailto(data)) + '">Send it by email instead</a> (your message is already written out) or ' + WA + '.', btn);
@@ -1082,7 +1100,11 @@
       btn.disabled = true; btn.textContent = 'Subscribing…';
       var fail = $('.form-fail', form.parentNode); if (fail) fail.hidden = true;
       post(FS, data)
-        .then(function () { form.reset(); note(form.parentNode, 'form-success', 'Thank you — you are on the list for the monthly email with new articles and event dates.', form).classList.add('show'); })
+        .then(function () {
+          form.reset(); note(form.parentNode, 'form-success', 'Thank you — you are on the list for the monthly email with new articles and event dates.', form).classList.add('show');
+          /* 2 Dec 2026: only the thank-you stays (the form and its consent box are hidden) */
+          form.style.display = 'none'; var gb = $('.gdpr-box', form.parentNode); if (gb) gb.style.display = 'none';
+        })
         .catch(function () { note(form.parentNode, 'form-fail', 'Sorry — the sign-up did not go through just now. <a href="mailto:' + 'bonjour' + '@' + 'bhdasia.com' + '?subject=' + encodeURIComponent('Newsletter sign-up') + '&body=' + encodeURIComponent('Please add ' + (data.email || 'me') + ' to the monthly TRE in Singapore email.') + '">Email Isabelle to be added</a> instead.', form); })
         .then(function () { btn.disabled = false; btn.textContent = label; });
     });
@@ -1102,7 +1124,7 @@
   var realFetch = window.fetch.bind(window), recent = {}, tsLoading = null;
   /* 2 Dec (v2): like Rico's HummingBeing code, start the spam check when the page opens, so a token is ready
      before the visitor presses Send (and any 'Verify you are human' box shows before typing, not after). */
-  var tok = '', waiters = [], wid = null;
+  var tok = '', waiters = [], wid = null, used = false, asking = false, tsBox = null;
   function gotToken(t) { tok = t || ''; var w = waiters; waiters = []; w.forEach(function (f) { f(tok); }); }
   function loadTs() {
     if (tsLoading) { return tsLoading; }
@@ -1114,24 +1136,36 @@
     loadTs().then(function () {
       if (!window.turnstile) { return; }
       if (wid !== null) { return; }
-      var box = document.createElement('div'); box.style.cssText = 'position:fixed;bottom:8px;left:8px;z-index:99999';
-      document.body.appendChild(box);
+      /* 2 Dec 2026 (same as the HummingBeing fix): invisible unless Cloudflare asks "Verify you are human"; then it shows
+         in a small card at the bottom of the screen with one line saying why, and the send waits (up to 90 s) for the tick */
+      var card = document.createElement('div'); card.id = 'tre-ts-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Security check');
+      var SHUT = 'position:fixed;left:8px;bottom:8px;z-index:2147483000;height:0;overflow:hidden';
+      card.style.cssText = SHUT;
+      card.innerHTML = '<p style="margin:0 0 8px;max-width:320px;font:600 14px/1.45 Inter,system-ui,sans-serif;color:#1c3d7a">One last step: please tick the box so your details reach Isabelle.</p>';
+      tsBox = document.createElement('div'); card.appendChild(tsBox); document.body.appendChild(card);
       try {
-        wid = window.turnstile.render(box, { sitekey: KEY, size: 'flexible', appearance: 'interaction-only', callback: gotToken,
-          'expired-callback': function () { tok = ''; try { window.turnstile.reset(wid); } catch (e) {} },
-          'error-callback': function () { return true; } });
+        wid = window.turnstile.render(tsBox, { sitekey: KEY, size: 'flexible', appearance: 'interaction-only', callback: gotToken,
+          'expired-callback': function () { tok = ''; },
+          'error-callback': function () { tok = ''; return true; },
+          'before-interactive-callback': function () { asking = true; card.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483001;width:max-content;max-width:calc(100vw - 32px);background:#fff;border-radius:14px;padding:14px 16px 10px;box-shadow:0 12px 40px rgba(15,31,61,.3)'; },
+          'after-interactive-callback': function () { asking = false; card.style.cssText = SHUT; } });
       } catch (e) {}
     });
   }
+  /* 2 Dec 2026: a spent token is replaced only when the next one is needed - never straight after a send, which made a
+     "Verify you are human" box pop up after the visitor's thank-you. Waits 20 s, or up to 90 s while Cloudflare asks. */
   function turnstileToken() {
     if (!KEY) { return Promise.resolve(''); }
-    if (tok) { var t = tok; tok = ''; setTimeout(function () { try { window.turnstile.reset(wid); } catch (e) {} }, 500); return Promise.resolve(t); }
+    if (tok) { var t = tok; tok = ''; used = true; return Promise.resolve(t); }
+    if (used && wid !== null) { used = false; try { window.turnstile.reset(wid); } catch (e) {} }
     renderTs();
     return new Promise(function (ok) {
-      var fin = false, done = function (t) { if (!fin) { fin = true; tok = ''; ok(t || ''); setTimeout(function () { try { window.turnstile.reset(wid); } catch (e) {} }, 500); } };
-      waiters.push(done); setTimeout(function () { done(''); }, 20000);
+      var t0 = Date.now(), fin = false, done = function (t) { if (!fin) { fin = true; tok = ''; if (t) { used = true; } ok(t || ''); } };
+      waiters.push(done);
+      (function wait() { setTimeout(function () { if (fin) { return; } if (asking && Date.now() - t0 < 90000) { wait(); return; } done(''); }, 20000); })();
     });
   }
+  window.__treToken = turnstileToken;   /* also used by the /contact page's own Odoo handler (one widget per page) */
   function startEarly() { if (document.querySelector('form input[type=email]')) { renderTs(); } }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', startEarly); } else { startEarly(); }
   function toObj(body) {

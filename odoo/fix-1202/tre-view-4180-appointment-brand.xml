@@ -1,0 +1,41 @@
+<data>
+<!-- trex.appointment_brand (website 3 only): TRE in Singapore look for the Discovery Call (appointment type 5) pages.
+     /appointment/5 (date + time), /appointment/.../info (your details) and /calendar/view/... (confirmation).
+     Adds the scoped CSS/JS and the navy hero with the 3 steps. Nothing else on the site is touched.
+     Same structure as hbx.appointment_brand (website 2). TechNext 2 Dec 2026. -->
+<xpath expr="//html" position="before">
+<t t-set="trap_on" t-value="(appointment_type and appointment_type.id == 5) or (request.httprequest.path.startswith('/calendar/view') and event and event.appointment_type_id.id == 5)"/>
+<t t-set="trap_step" t-value="(3 if request.httprequest.path.startswith('/calendar/view') else (2 if ('/info' in request.httprequest.path or '/submit' in request.httprequest.path) else 1)) if trap_on else 0"/>
+</xpath>
+<xpath expr="//head" position="inside">
+<t t-if="trap_step">
+<link rel="stylesheet" href="/web/content/2312/tre-appointment.css?unique=3707b2ade24a"/>
+<script src="/web/content/2313/tre-appointment.js?unique=1d2341a49c91" defer="defer"/>
+</t>
+</xpath>
+<xpath expr="//main" position="before">
+<section t-if="trap_step" class="trap-hero">
+<t t-if="trap_step == 3">
+<span class="trap-eyebrow">Free discovery call</span>
+<t t-if="is_cancelled">
+<h1>Booking <em>cancelled</em></h1>
+<p>This call is cancelled. You can book a new time whenever you like.</p>
+</t>
+<t t-else="">
+<h1>See you <em>soon</em></h1>
+<p>Your call with Isabelle is booked. Everything you need is below.</p>
+</t>
+</t>
+<t t-else="">
+<span class="trap-eyebrow">Free &#183; 30 minutes &#183; online</span>
+<h1>Book your free <em>discovery call</em></h1>
+<p>Talk with Isabelle, founder of TRE&#8482; in Singapore, about sessions, events or the certification pathway. Pick a time that suits you.</p>
+</t>
+<ol class="trap-steps" aria-label="Booking steps">
+<li t-att-class="'is-on' if trap_step == 1 else 'is-done'" t-att-aria-current="'step' if trap_step == 1 else None"><b>1</b><span>Date &amp; time</span></li>
+<li t-att-class="'is-on' if trap_step == 2 else ('is-done' if trap_step == 3 else None)" t-att-aria-current="'step' if trap_step == 2 else None"><b>2</b><span>Your details</span></li>
+<li t-att-class="'is-on' if trap_step == 3 else None" t-att-aria-current="'step' if trap_step == 3 else None"><b>3</b><span>Confirmed</span></li>
+</ol>
+</section>
+</xpath>
+</data>
