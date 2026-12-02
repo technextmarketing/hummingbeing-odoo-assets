@@ -45,7 +45,7 @@
     }
     attempt().catch(function () { return attempt(); }).then(function (res) {
       form.reset();
-      success.textContent = 'Thank you, your message is on its way to Isabelle, who replies within 1 to 2 working days. For anything urgent, WhatsApp +81 80 6515 1778.';
+      success.textContent = 'Thank you — your message is on its way to Isabelle, who replies within 1–2 working days. For anything urgent, WhatsApp +81 80 6515 1778.';
       success.classList.add('show');
       if (window.__treSentView) { window.__treSentView(form, success); }
     }).catch(function () {

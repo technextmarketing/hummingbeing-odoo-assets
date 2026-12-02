@@ -307,7 +307,7 @@
     return '<div class="dt-gate" id="register" tabindex="-1" data-gate="' + esc(u) + '">' +
       '<div class="dt-gate-form"><p class="dt-gate-lead"><b>Step 1 of 2.</b> Tell us who you are. The payment details appear as soon as you send the form.</p>' +
       '<form class="dt-gform" data-gform>' +
-      '<input type="hidden" name="_subject" value="' + esc('Event registration — ' + ev.title) + '"><input type="hidden" name="_template" value="table">' +
+      '<input type="hidden" name="_subject" value="' + esc('Event registration — ' + ev.title) + '">' +
       '<input type="hidden" name="event" value="' + esc(ev.title) + '"><input type="hidden" name="page" value="">' +
       '<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="field"><label for="rg-name-' + u + '">Full name <span class="req">*</span></label><input id="rg-name-' + u + '" name="name" type="text" required autocomplete="name"></div>' +

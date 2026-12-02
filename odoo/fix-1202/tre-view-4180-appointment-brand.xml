@@ -10,7 +10,7 @@
 <xpath expr="//head" position="inside">
 <t t-if="trap_step">
 <link rel="stylesheet" href="/web/content/2312/tre-appointment.css?unique=3707b2ade24a"/>
-<script src="/web/content/2313/tre-appointment.js?unique=f28421ca287c" defer="defer"/>
+<script src="/web/content/2313/tre-appointment.js?unique=b98d5a8a562a" defer="defer"/>
 </t>
 </xpath>
 <xpath expr="//main" position="before">

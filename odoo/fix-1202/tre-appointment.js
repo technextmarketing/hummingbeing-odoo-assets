@@ -207,7 +207,19 @@
     if (top && top.nextSibling) main.insertBefore(next, top.nextSibling); else main.appendChild(next);
   }
 
-  function run() { aside(); step1(); step2(); step3(); }
+  /* 2 Dec 2026 (owner): two Odoo wordings - "already in touch with them" -> "her" (the call is always with Isabelle),
+     "Pick a Time" -> "Pick a time" (matches "Pick a date & time") */
+  function words() {
+    var root = $('main'); if (!root || !document.createTreeWalker) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var v = n.nodeValue;
+      if (v.indexOf('already in touch with them') !== -1) n.nodeValue = v.replace('already in touch with them', 'already in touch with her');
+      else if (v.trim() === 'Pick a Time') n.nodeValue = v.replace('Pick a Time', 'Pick a time');
+    }
+  }
+
+  function run() { aside(); step1(); step2(); step3(); words(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   /* Odoo draws parts of the page after load */
   if (window.MutationObserver) {
