@@ -58,7 +58,7 @@
     function done() {
       f.hidden = true; f.style.display = 'none';   /* .tn-form{display:grid} beats the hidden attribute */
       var head = card && card.querySelector('.tn-form-head'); if (head) { head.hidden = true; head.style.display = 'none'; }
-      if (ok) { ok.hidden = false; ok.focus({ preventScroll: true }); }
+      if (ok) { ok.hidden = false; ok.style.outline = 'none'; ok.focus({ preventScroll: true }); }   /* focus for screen readers, no black frame */
     }
   }
   var PAGE_INTEREST = { '/holistic-mastermind': '1:1 TRE™ sessions', '/tre-certification': 'TRE™ certification', '/retreats-workshops': 'Retreat or team workshop' };
