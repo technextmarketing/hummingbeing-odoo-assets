@@ -354,7 +354,7 @@
       h += '<div class="dt-gate-acts">' + payFor(saved).map(function (p) {
         var cls = 'btn ' + ((p.primary || saved.disc) && !withCode ? 'btn-primary' : 'btn-outline');
         /* auto-redirect events open the payment page in this tab (as the redirect does); others in a new tab as before */
-        return '<a class="' + cls + '" href="' + esc(p.url) + '"' + (AUTO ? '' : ' target="_blank" rel="noopener"') + '>' + esc(withCode && g.altLabel ? g.altLabel : p.label) + '</a>';
+        return '<a class="' + cls + '" href="' + esc(p.url) + '"' + (AUTO || !isExternal(p.url) ? '' : ' target="_blank" rel="noopener"') + '>' + esc(withCode && g.altLabel ? g.altLabel : p.label) + '</a>';
       }).join('') + '</div>';
       if (g.copy) h += '<div class="dt-gate-copy"><span class="dt-gate-copy-l">' + esc(g.copy.label) + '</span><span class="dt-gate-copy-r"><code>' + esc(g.copy.value) + '</code><button type="button" class="btn btn-outline btn-sm" data-copy>Copy</button></span><span class="dt-gate-copied" role="status" aria-live="polite"></span></div>';
       if (g.note) h += '<p class="dt-gate-note">' + esc(g.note) + '</p>';
@@ -470,7 +470,7 @@
     var fact = function (icon, label, value) { return '<div class="dt-fact"><dt>' + icon + label + '</dt><dd>' + lines(value) + '</dd></div>'; };
     var CHECK = '<svg class="dt-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="dt-ring" pathLength="1" d="M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18"/><path class="dt-tick" pathLength="1" d="m7.9 12.3 2.8 2.8 5.5-5.9"/></svg>';
     var CLOSE = '<div class="dt-close"><svg class="dt-close-lines" aria-hidden="true" focusable="false"></svg>' +   /* three gold lines drawn to the panel's size by detail.js */
-      '<h2>Ready to learn TRE™?</h2><div class="btn-row"><a class="btn btn-ghost-light" href="' + ROOT + 'facilitators">Find a certified provider</a><a class="btn btn-primary" href="/appointment/5" target="_blank" rel="noopener">Book a certification intake call</a></div></div>';
+      '<h2>Ready to learn TRE™?</h2><div class="btn-row"><a class="btn btn-ghost-light" href="' + ROOT + 'facilitators">Find a certified provider</a><a class="btn btn-primary" href="/appointment/5">Book a certification intake call</a></div></div>';
 
     h += '<div class="container dt-facts-wrap"><dl class="dt-facts">' +
       fact(ICONS.calendar, 'Date', ev.dateText) +
@@ -774,7 +774,7 @@
     var lead = function (s) { var t = String(s == null ? '' : s), k = t.indexOf(' — '); return k > 0 ? '<b>' + esc(t.slice(0, k)) + '</b><span class="dt-sep"> — </span>' + esc(t.slice(k + 3)) : esc(t); };
     var fact = function (icon, label, value) { return '<div class="dt-fact"><dt>' + icon + label + '</dt><dd>' + lines(value) + '</dd></div>'; };
     var CLOSE = '<div class="dt-close"><svg class="dt-close-lines" aria-hidden="true" focusable="false"></svg>' +   /* three gold lines drawn to the panel's size by detail.js */
-      '<h2>Ready to learn TRE™?</h2><div class="btn-row"><a class="btn btn-ghost-light" href="' + ROOT + 'facilitators">Find a certified provider</a><a class="btn btn-primary" href="/appointment/5" target="_blank" rel="noopener">Book a certification intake call</a></div></div>';
+      '<h2>Ready to learn TRE™?</h2><div class="btn-row"><a class="btn btn-ghost-light" href="' + ROOT + 'facilitators">Find a certified provider</a><a class="btn btn-primary" href="/appointment/5">Book a certification intake call</a></div></div>';
     if (f.services && f.services.length) {
       var tags = f.services.map(function (s) { return '<span>' + esc(s) + ' <i></i></span>'; }).join('');
       h += '<div class="marquee fp-ticker dt-ticker" aria-label="Services offered"><div class="marquee-track"><span>' + tags + '</span><span aria-hidden="true">' + tags + '</span></div></div>';

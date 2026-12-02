@@ -86,6 +86,9 @@
     if (name) name.placeholder = 'Your full name';
     if (email) email.placeholder = 'you@example.com';
     if (nameBox) nameBox.classList.add('g-col-lg-6');
+    /* 2 Dec 2026 (owner): TRE site shows only TRE choices - the HummingBeing-only options
+       "Somatic coaching" (answer 4) and "Mindfulness programme" (answer 5) are taken out of the list here; HB + BHD still show all */
+    $$('select[name=question_7] option', form).forEach(function (o) { if (o.value === '4' || o.value === '5') o.parentNode.removeChild(o); });
 
     /* head + progress */
     var head = el('div', 'g-col-12 trap-head',
