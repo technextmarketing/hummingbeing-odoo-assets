@@ -419,12 +419,16 @@
       return news ? subscribe(data.email, t) : lead(data, t);
     }).then(function (j) { reset(); return j; }, function (e) { reset(); throw e; });
   }
+  /* one send at a time: every send needs its own spam-check token (a token used twice is refused) */
+  var chain = Promise.resolve();
   function deliver(data, quiet) {
     var news = !/^Possible spam/.test(data.inquiry || '') && data.email && /newsletter/i.test(data.inquiry || '');
-    return attempt(data, news, 8000)
-      .catch(function () { return attempt(data, news, 12000); })
-      .then(function (j) { qDel(data); return j; },
-        function (e) { if (!quiet) failNote(); throw e; });
+    var p = chain.then(function () {
+      return attempt(data, news, 8000).catch(function () { return attempt(data, news, 12000); });
+    }).then(function (j) { qDel(data); return j; },
+      function (e) { if (!quiet) failNote(); throw e; });
+    chain = p.catch(function () {});
+    return p;
   }
   window.sendLead = function (data) {
     data = data || {};
