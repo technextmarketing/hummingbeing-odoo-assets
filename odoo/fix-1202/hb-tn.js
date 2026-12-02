@@ -13,9 +13,11 @@
     if (f.dataset.tnOn) return; f.dataset.tnOn = '1';
     var t0 = Date.now(), started = false;
     var err = f.querySelector('.tn-form-err'), card = f.closest('.tn-formcard'), ok = card && card.querySelector('.tn-form-ok');
+    var errTxt = err ? err.textContent : '';
     f.addEventListener('input', function () { if (!started) { started = true; track('form_start', { form_source: f.dataset.source || '' }); } }, { once: false });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (err) err.textContent = errTxt;
       var v = function (n) { var el = f.elements[n]; return el ? String(el.value || '').trim() : ''; };
       var need = ['fullname', 'email', 'phone'], bad = [];
       need.forEach(function (n) { var el = f.elements[n]; if (!el) return; var x = v(n);
@@ -37,14 +39,25 @@
         message: v('message')
       };
       if (gd && gd.value) data.gdpr_consent = gd.value;
-      var btn = f.querySelector('button[type=submit]'); if (btn) { btn.disabled = true; btn.style.opacity = '.7'; }
-      try { if (typeof window.sendLead === 'function') window.sendLead(data); } catch (x) {}
-      track('generate_lead', { form_source: data.source, interest: data.inquiry });
-      done();
+      /* 2 Dec 2026: the thank-you shows only once Odoo has the lead; while sending, the button says so, and if
+         Cloudflare asks "Verify you are human" its box is in the form above the button and the send waits for the tick */
+      var btn = f.querySelector('button[type=submit]'), label = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.style.opacity = '.7'; btn.innerHTML = 'Sending…'; }
+      data._inline = 1;
+      var sent;
+      try { sent = typeof window.sendLead === 'function' ? Promise.resolve(window.sendLead(data)) : Promise.reject(new Error('no sender')); }
+      catch (x) { sent = Promise.reject(x); }
+      sent.then(function () {
+        track('generate_lead', { form_source: data.source, interest: data.inquiry });
+        done();
+      }, function () {
+        if (btn) { btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = label; }
+        if (err) { err.textContent = 'Sorry, your details did not reach us just now. Please press the button again, or WhatsApp Isabelle.'; err.hidden = false; }
+      });
     });
     function done() {
-      f.hidden = true;
-      var head = card && card.querySelector('.tn-form-head'); if (head) head.hidden = true;
+      f.hidden = true; f.style.display = 'none';   /* .tn-form{display:grid} beats the hidden attribute */
+      var head = card && card.querySelector('.tn-form-head'); if (head) { head.hidden = true; head.style.display = 'none'; }
       if (ok) { ok.hidden = false; ok.focus({ preventScroll: true }); }
     }
   }
@@ -307,7 +320,7 @@
     '/event-intro-tre-singapore-2027': 14, '/event-shaking-to-shaping-singapore': 15, '/event-tre-module1-lisbon': 16,
     '/event-tre-certification-lisbon': 17, '/event-tre-module1-online-scotland': 18, '/event-certification-2027': 6,
     '/event-certification-2027-foundational': 6, '/event-certification-2027-growth': 6, '/event-certification-2027-refresher': 6 };
-  var tok = null, wid = null, box = null, waiters = [];
+  var tok = null, wid = null, box = null, waiters = [], asking = false, used = false;
   function hasForm() { return !!document.querySelector('form.tn-lead-form, #contact-form, #reg-config, form input[type=email]'); }
   function gotToken(t) { tok = t; var w = waiters; waiters = []; w.forEach(function (f) { f(t); }); }
   function render() {
@@ -329,8 +342,8 @@
       wid = window.turnstile.render(box, { sitekey: SITEKEY, appearance: 'interaction-only',
         callback: gotToken, 'expired-callback': function () { tok = null; },
         'error-callback': function () { tok = null; },
-        'before-interactive-callback': function () { box.style.cssText = OPEN; },
-        'after-interactive-callback': function () { box.style.cssText = SHUT; } });
+        'before-interactive-callback': function () { asking = true; box.style.cssText = OPEN; },
+        'after-interactive-callback': function () { asking = false; box.style.cssText = SHUT; } });
     } catch (e) { wid = null; }
   }
   function loadTs() {
@@ -341,11 +354,15 @@
     sc.onload = render; document.head.appendChild(sc);
   }
   function token(ms) {   /* a fresh token, or null after ms */
-    if (tok) { var t = tok; tok = null; return Promise.resolve(t); }
+    if (tok) { var t = tok; tok = null; used = true; return Promise.resolve(t); }
+    /* the last token was spent: ask Cloudflare for the next one only now (not straight after a send, which
+       could pop up a "Verify you are human" box after the visitor's thank-you) */
+    if (used && wid !== null) { used = false; reset(); }
     loadTs();
     return new Promise(function (res) {
-      var done = false, f = function (t) { if (!done) { done = true; tok = null; res(t); } };
-      waiters.push(f); setTimeout(function () { f(null); }, ms);
+      var t0 = Date.now(), done = false, f = function (t) { if (!done) { done = true; tok = null; if (t) used = true; res(t); } };
+      waiters.push(f);
+      (function wait() { setTimeout(function () { if (done) return; if (asking && Date.now() - t0 < 90000) { wait(); return; } f(null); }, ms); })();
     });
   }
   function reset() { try { if (window.turnstile && wid !== null) window.turnstile.reset(wid); } catch (e) {} }
@@ -417,7 +434,7 @@
     return token(ms).then(function (t) {
       if (!t) throw new Error('no turnstile token');
       return news ? subscribe(data.email, t) : lead(data, t);
-    }).then(function (j) { reset(); return j; }, function (e) { reset(); throw e; });
+    }).then(function (j) { return j; }, function (e) { used = false; reset(); throw e; });
   }
   /* one send at a time: every send needs its own spam-check token (a token used twice is refused) */
   var chain = Promise.resolve();
@@ -426,7 +443,7 @@
     var p = chain.then(function () {
       return attempt(data, news, 8000).catch(function () { return attempt(data, news, 12000); });
     }).then(function (j) { qDel(data); return j; },
-      function (e) { if (!quiet) failNote(); throw e; });
+      function (e) { if (data._inline) qDel(data); else if (!quiet) failNote(); throw e; });   /* the form itself says so and the visitor sends again */
     chain = p.catch(function () {});
     return p;
   }
