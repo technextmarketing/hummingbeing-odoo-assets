@@ -388,12 +388,15 @@
       if (/^Payment plan:/i.test(p) && d.payment_plan) return false;
       if (/^Country:/i.test(p) && d.country) return false;
       if (/^GDPR:/i.test(p) && d.gdpr_consent) return false;
+      /* the registration form repeats the consent in its message: it is already on the Consent line */
+      if (d.gdpr_consent && /^(Registration consent:|Agreed to processing|Marketing email\/SMS:|Share with partners\/JV:|\d{4}-\d\d-\d\dT[\d:.]+Z\)?$)/i.test(p)) return false;
       if (/^Discount code:/i.test(p) && d.code && p.indexOf('(') < 0) return false;
       return true;
     });
-    var html = lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('');
-    if (extra.length) html += '<p><b>Message</b></p>' + extra.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('');
-    fd.append('description', html);
+    /* 2 Dec 2026: plain lines - Odoo's website form escapes HTML in Notes and turns line breaks into paragraphs itself */
+    var txt = lines.join('\n');
+    if (extra.length) txt += '\n\nMessage:\n' + extra.join('\n');
+    fd.append('description', txt);
     return fetch('/website/form/crm.lead', { method: 'POST', body: fd, credentials: 'same-origin', keepalive: true })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) { if (!j || !j.id) throw new Error('lead not saved'); return j; });

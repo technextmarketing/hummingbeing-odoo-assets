@@ -1171,13 +1171,13 @@
       fd.append('email_from', email);
       fd.append('phone', pick(o, ['phone', 'Phone', 'whatsapp', 'WhatsApp', 'mobile']));
       if (EVENTS[path]) { fd.append('event_id', String(EVENTS[path])); }
-      /* every field and every tick box of the form, one line each (Odoo notes are HTML) */
+      /* every field and every tick box of the form, one line each */
       var LBL = { name: 'Name', email: 'Email', phone: 'Phone / WhatsApp', who: 'I am', interest: 'Interested in', message: 'Message', country: 'Country',
-        discount_code: 'Discount code', consent: 'Agreed to processing of details', gdpr_consent: 'Consent' };
+        discount_code: 'Discount code', price_plan: 'Price', payment_plan: 'Payment plan', consent: 'Agreed to processing of details', gdpr_consent: 'Consent' };
       var lines = ['Website: ' + SITE, 'Page: ' + location.href];
       Object.keys(o).forEach(function (k) { if (k.charAt(0) !== '_' && k !== 'csrf_token' && k !== 'page') { if (o[k]) { lines.push((LBL[k] || k) + ': ' + String(o[k]).slice(0, 2000)); } } });
-      var esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
-      fd.append('description', lines.map(function (l) { return '<p>' + esc(l).replace(/\n/g, '<br>') + '</p>'; }).join(''));
+      /* plain lines: Odoo's website form escapes HTML in Notes and makes paragraphs from the line breaks itself */
+      fd.append('description', lines.join('\n'));
       return realFetch('/website/form/crm.lead', { method: 'POST', body: fd, credentials: 'same-origin', keepalive: true });
     }).then(function (r) {
       if (!r || !r.ok) { throw new Error('HTTP ' + (r && r.status)); }
