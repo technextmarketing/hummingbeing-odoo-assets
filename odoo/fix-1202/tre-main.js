@@ -1145,6 +1145,59 @@
     return o;
   }
   function pick(o, keys) { for (var i = 0; i !== keys.length; i++) { var v = o[keys[i]]; if (v) { return String(v).trim(); } } return ''; }
+  /* 2 Dec 2026 (owner: "proper formatting of leads"): same lead layout as HummingBeing. Title "<Name> — <what> (TRE Singapore)";
+     Notes = short sections (MESSAGE, ANSWERS, CONSENT, SUBMITTED, SOURCE) as plain lines (Odoo escapes HTML in Notes and
+     makes paragraphs from blank lines). Keep "Event registration" in titles and "Website: TRE Singapore" / "Interest:" in
+     Notes: Odoo's "Categorise website leads" rule reads them for the tags and the event. Name, email and phone are in
+     the lead's own fields, so they are not repeated. Also used by the /contact page's own Odoo handler. */
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function sgt(ms) {
+    var x = new Date((+ms || Date.now()) + 8 * 3600e3), h = x.getUTCHours(), m = x.getUTCMinutes();
+    return x.getUTCDate() + ' ' + MON[x.getUTCMonth()] + ' ' + x.getUTCFullYear() + ', ' + (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM') + ' (SGT)';
+  }
+  function yn(v) { return /^(yes|y|on|true|1)$/i.test(String(v).trim()) ? 'Yes' : 'No'; }
+  var SKIP = { name: 1, Name: 1, fullname: 1, full_name: 1, 'Full name': 1, email: 1, Email: 1, _replyto: 1, phone: 1, Phone: 1, whatsapp: 1, WhatsApp: 1, mobile: 1,
+    message: 1, Message: 1, enquiry: 1, description: 1, Notes: 1, consent: 1, gdpr_consent: 1, csrf_token: 1, page: 1, interest: 1, Interest: 1, website_url: 1 };
+  var LBL = { who: 'I am', inquiry: 'Enquiry', event: 'Event', country: 'Country', discount_code: 'Discount code', code: 'Discount code',
+    price_plan: 'Price', payment_plan: 'Payment plan', date: 'Date', session: 'Session', location: 'Location', heard: 'Heard about us via' };
+  function format(o, interest, name, email) {
+    interest = String(interest || 'Website enquiry');
+    var spam = /^Possible spam/.test(interest);
+    var i = interest.replace(/^Possible spam\s*—\s*/, '') || 'Website enquiry';
+    var reg = /^Event registration/i.test(i), what = i;
+    var title = (document.title || '').split('|')[0].replace(/\s*[—–-]\s*TRE (in )?Singapore\s*$/i, '').trim();
+    if (reg) { what = 'Event registration: ' + (i.replace(/^Event registration\s*[—:-]?\s*/i, '').trim() || title || 'event'); }
+    else if (i !== 'Website enquiry') { what = 'Enquiry: ' + i; }
+    var msg = pick(o, ['message', 'Message', 'enquiry', 'description', 'Notes']);
+    var ans = [];
+    if (!reg && i !== 'Website enquiry') { ans.push('Interest: ' + i); }
+    Object.keys(o).forEach(function (k) {
+      if (k.charAt(0) === '_' || SKIP[k] || !o[k]) { return; }
+      var v = String(o[k]).slice(0, 2000), l = LBL[k] || (k.charAt(0).toUpperCase() + k.slice(1)).replace(/_/g, ' ');
+      if (/^(Yes|No)$/.test(v) && !LBL[k]) { return; }   /* unnamed tick boxes: the consent ones are on the CONSENT lines */
+      if (v === i || k === 'source') { return; }          /* already in the title / Interest line */
+      ans.push(l + ': ' + v);
+    });
+    var con = [], proc = false;
+    String(o.gdpr_consent || '').split(/\s*\|\s*/).forEach(function (p) {
+      var m = p.match(/^(Agreed to processing of details|Marketing email\/SMS|Share with partners\/JV):\s*(\S+)/i);
+      if (!m) { return; }
+      if (/^Agreed/i.test(m[1])) { proc = true; con.push('Use of my details for this request: ' + yn(m[2])); }
+      else { con.push((/^Marketing/i.test(m[1]) ? 'Marketing email/SMS' : 'Share with partners/JV') + ': ' + yn(m[2])); }
+    });
+    if (o.consent && !proc) { con.unshift('Use of my details for this request: ' + yn(o.consent)); }
+    var path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+    var form = /contact/.test(path) ? 'Contact form' : reg ? 'Event registration form' : /certification/.test(path) ? 'Certification enquiry form' : 'Website form';
+    var S = [];
+    if (msg) { S.push('MESSAGE\n' + msg); }
+    if (ans.length) { S.push('ANSWERS\n' + ans.join('\n')); }
+    S.push('CONSENT\n' + (con.length ? con.join('\n') : 'Not recorded'));
+    S.push('SUBMITTED\n' + sgt(o._ts));
+    S.push('SOURCE\nWebsite: ' + SITE + '\nForm: ' + form + '\nPage: ' + (path === '/' ? 'Home' : (title || path)) + '\nLink: ' + location.href +
+      (spam ? '\nCheck: Possible spam (flagged by the spam check)' : ''));
+    return { reg: reg, text: S.join('\n\n'), title: (spam ? 'Possible spam — ' : '') + (name || email || 'Website visitor') + ' — ' + what + ' (' + SITE + ')' };
+  }
+  window.__treLeadFormat = function (o, interest) { return format(o, interest, pick(o, ['name', 'Name', 'fullname']), pick(o, ['email', 'Email'])); };
   function mirror(o) {
     var email = pick(o, ['email', 'Email', '_replyto', 'newsletter_email', 'e-mail']);
     if (!email || email.indexOf('@') === -1) { return; }
@@ -1166,18 +1219,13 @@
       var fd = new FormData();
       if (window.odoo) { if (window.odoo.csrf_token) { fd.append('csrf_token', window.odoo.csrf_token); } }
       if (t) { fd.append('turnstile_captcha', t); }
-      fd.append('name', SITE + ' website: ' + interest + (name ? ' (' + name + ')' : ''));
+      var fmt = format(o, interest, name, email);
+      fd.append('name', fmt.title);
       fd.append('contact_name', name);
       fd.append('email_from', email);
       fd.append('phone', pick(o, ['phone', 'Phone', 'whatsapp', 'WhatsApp', 'mobile']));
       if (EVENTS[path]) { fd.append('event_id', String(EVENTS[path])); }
-      /* every field and every tick box of the form, one line each */
-      var LBL = { name: 'Name', email: 'Email', phone: 'Phone / WhatsApp', who: 'I am', interest: 'Interested in', message: 'Message', country: 'Country',
-        discount_code: 'Discount code', price_plan: 'Price', payment_plan: 'Payment plan', consent: 'Agreed to processing of details', gdpr_consent: 'Consent' };
-      var lines = ['Website: ' + SITE, 'Page: ' + location.href];
-      Object.keys(o).forEach(function (k) { if (k.charAt(0) !== '_' && k !== 'csrf_token' && k !== 'page') { if (o[k]) { lines.push((LBL[k] || k) + ': ' + String(o[k]).slice(0, 2000)); } } });
-      /* plain lines: Odoo's website form escapes HTML in Notes and makes paragraphs from the line breaks itself */
-      fd.append('description', lines.join('\n'));
+      fd.append('description', fmt.text);
       return realFetch('/website/form/crm.lead', { method: 'POST', body: fd, credentials: 'same-origin', keepalive: true });
     }).then(function (r) {
       if (!r || !r.ok) { throw new Error('HTTP ' + (r && r.status)); }

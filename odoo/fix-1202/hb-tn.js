@@ -43,7 +43,7 @@
          Cloudflare asks "Verify you are human" its box is in the form above the button and the send waits for the tick */
       var btn = f.querySelector('button[type=submit]'), label = btn ? btn.innerHTML : '';
       if (btn) { btn.disabled = true; btn.style.opacity = '.7'; btn.innerHTML = 'Sending…'; }
-      data._inline = 1;
+      data._inline = 1; data._kind = 'call';   /* every .tn-lead-form is the free-call form */
       var sent;
       try { sent = typeof window.sendLead === 'function' ? Promise.resolve(window.sendLead(data)) : Promise.reject(new Error('no sender')); }
       catch (x) { sent = Promise.reject(x); }
@@ -378,43 +378,87 @@
     n.querySelector('button').addEventListener('click', function () { n.remove(); });
     document.body.appendChild(n);
   }
+  /* 2 Dec 2026 (owner: "proper formatting of leads"): one layout for every HummingBeing lead in Odoo CRM.
+     Title "<Name> — <what> (HummingBeing)". Notes = short sections (MESSAGE, ANSWERS, CONSENT, SUBMITTED, SOURCE),
+     plain lines: Odoo's website form escapes HTML and makes paragraphs from blank lines itself.
+     Keep the words "Event registration" / "Discovery call" in titles and "Website: HummingBeing", "Interest:",
+     "Service:" in Notes: Odoo's "Categorise website leads" rule reads them for the tags and the event. */
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function sgt(ms) {   /* "2 Dec 2026, 3:36 PM (SGT)" - Singapore time, UTC+8, no daylight saving */
+    var x = new Date((+ms || Date.now()) + 8 * 3600e3), h = x.getUTCHours(), m = x.getUTCMinutes();
+    return x.getUTCDate() + ' ' + MON[x.getUTCMonth()] + ' ' + x.getUTCFullYear() + ', ' + (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM') + ' (SGT)';
+  }
+  var YN = function (v) { return /^(yes|y|on|true|1)$/i.test(String(v).trim()) ? 'Yes' : 'No'; };
+  function consentLines(sum, agreed) {   /* "Agreed to processing of details: YES | Marketing email/SMS: no | ..." -> one line per box */
+    var out = [], proc = false;
+    String(sum || '').replace(/^GDPR:\s*/i, '').split(/\s*\|\s*/).forEach(function (p) {
+      var m = p.match(/^(Agreed to processing of details|Marketing email\/SMS|Share with partners\/JV):\s*(\S+)/i);
+      if (!m) return;
+      if (/^Agreed/i.test(m[1])) { proc = true; out.push('Use of my details for this request: ' + YN(m[2])); }
+      else out.push((/^Marketing/i.test(m[1]) ? 'Marketing email/SMS' : 'Share with partners/JV') + ': ' + YN(m[2]));
+    });
+    if (agreed && !proc) out.unshift('Use of my details for this request: Yes');
+    return out.length ? out : ['Not recorded'];
+  }
+  function notes(d) {
+    var src = String(d.source || ''), inq = String(d.inquiry || ''), spam = '';
+    var sp = inq.match(/^Possible spam(?: \(([^)]*)\))?\s*—\s*/);
+    if (sp) { spam = sp[1] ? 'Possible spam (' + sp[1] + ')' : 'Possible spam (flagged by the spam check)'; inq = inq.slice(sp[0].length); }
+    var title = String(d._title || '').split('|')[0].replace(/\s*[—–-]\s*HummingBeing\s*$/i, '').trim();
+    var path = ''; try { path = new URL(d._page || location.href).pathname; } catch (e) {}
+    /* message: the form's own text; labelled bits some forms pack into it ("Country: x | Heard via: y") become answers */
+    var msg = [], got = {}, agreed = false;
+    String(d.message || '').split(/\s*\|\s*/).forEach(function (p) {
+      if (!p) return;
+      var m = p.match(/^(Heard via|Country|Discount code|Payment plan|Message|Registration consent|GDPR|Agreed to processing of details|Marketing email\/SMS|Share with partners\/JV):\s*([\s\S]*)$/i);
+      if (!m) { if (!/^\d{4}-\d\d-\d\dT[\d:.]+Z\)?$/.test(p)) msg.push(p); return; }
+      var k = m[1].toLowerCase(), v = m[2].trim();
+      if (k === 'message') { if (v) msg.push(v); }
+      else if (k === 'registration consent') agreed = /^yes/i.test(v);
+      else if (k === 'gdpr' || k === 'agreed to processing of details' || k === 'marketing email/sms' || k === 'share with partners/jv') { /* on the CONSENT lines */ }
+      else if (v && v !== '—' && v !== '-') got[k] = v;
+    });
+    var reg = /^Event registration/i.test(inq), book = /Book a Session/i.test(src), call = d._kind === 'call';
+    var ev = reg ? (inq.replace(/^Event registration\s*(?:enquiry)?\s*[—:-]?\s*/i, '').trim() || title || 'event') : '';
+    var what = reg ? 'Event registration: ' + ev
+      : book ? 'Session booking' + (inq ? ': ' + inq : '')
+      : call ? 'Discovery call' + (inq && inq !== 'Free discovery call' ? ': ' + inq : '')
+      : (inq || 'Website enquiry');
+    var ans = [];
+    if (call && inq && inq !== 'Free discovery call') ans.push('Interest: ' + inq);
+    if (book && inq) ans.push('Service: ' + inq);
+    if (reg) ans.push('Event: ' + ev);
+    if (d.event && d.event !== ev) ans.push((book ? 'Location: ' : 'Date / option: ') + d.event);
+    if (d.payment_plan || got['payment plan']) ans.push('Payment plan: ' + (d.payment_plan || got['payment plan']));
+    if (d.country || got.country) ans.push('Country: ' + (d.country || got.country));
+    if (got['discount code'] || d.code) ans.push('Discount code: ' + (got['discount code'] || d.code));
+    if (got['heard via']) ans.push('Heard about us via: ' + got['heard via']);
+    if (!call && !reg && !book && inq) ans.unshift('Enquiry: ' + inq);
+    var form = call ? (src.split(' · ')[0] || 'Free call form') : book ? 'Book a session form' : reg ? 'Event registration form' : (src.split(' · ')[0] || 'Website form');
+    var S = [];
+    if (msg.length) S.push('MESSAGE\n' + msg.join('\n'));
+    if (ans.length) S.push('ANSWERS\n' + ans.join('\n'));
+    S.push('CONSENT\n' + consentLines(d.gdpr_consent, agreed || reg).join('\n'));
+    S.push('SUBMITTED\n' + sgt(d._ts));
+    S.push('SOURCE\nWebsite: HummingBeing\nForm: ' + form + '\nPage: ' + (path === '/' ? 'Home' : (title || path)) + '\nLink: ' + (d._page || location.href) +
+      (spam ? '\nCheck: ' + spam : ''));
+    var who = d.name || d.email || 'Website visitor';
+    return { reg: reg, text: S.join('\n\n'), title: (spam ? 'Possible spam — ' : '') + who + ' — ' + what + ' (HummingBeing)' };
+  }
+  window.hbLeadNotes = notes;   /* for checks in the console */
   function lead(d, t) {
     var fd = new FormData();
     fd.append('csrf_token', O.csrf_token);
     fd.append('turnstile_captcha', t);
-    /* 25 Nov 2026 lead audit: every registration title names its event; Notes are HTML lines (Odoo's description
-       is an HTML field, plain newlines collapsed into one paragraph); no line twice; Book page "event" = location. */
-    var inq = d.inquiry || 'Website enquiry';
-    if (/^Event registration enquiry$/i.test(inq)) {
-      var pt = (d._title || document.title || '').split('|')[0].trim();
-      inq = 'Event registration — ' + (pt || d.source || 'event');   /* the chosen option is in the Notes */
-    }
-    fd.append('name', inq + (d.name ? ' — ' + d.name : ''));
+    var nl = notes(d);
+    fd.append('name', nl.title);
     fd.append('contact_name', d.name || '');
     fd.append('email_from', d.email || '');
     fd.append('phone', d.phone || '');
     var loc = d._page ? new URL(d._page) : location;
     var evId = EVENTS[loc.pathname.replace(/\.html$/, '').replace(/\/$/, '')];
-    if (evId && /registration/i.test(inq)) fd.append('event_id', String(evId));
-    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
-    var LABEL = { source: 'Source', event: /Book a Session/i.test(d.source || '') ? 'Location' : 'Event / option', country: 'Country',
-      code: 'Discount code', payment_plan: 'Payment plan', gdpr_consent: 'Consent' };
-    var lines = ['Website: HummingBeing', 'Page: ' + (d._page || location.href)];
-    ['source', 'event', 'country', 'code', 'payment_plan', 'gdpr_consent'].forEach(function (k) { if (d[k]) lines.push(LABEL[k] + ': ' + d[k]); });
-    var extra = String(d.message || '').split(/\s*\|\s*/).filter(function (p) {
-      if (!p) return false;
-      if (/^Payment plan:/i.test(p) && d.payment_plan) return false;
-      if (/^Country:/i.test(p) && d.country) return false;
-      if (/^GDPR:/i.test(p) && d.gdpr_consent) return false;
-      /* the registration form repeats the consent in its message: it is already on the Consent line */
-      if (d.gdpr_consent && /^(Registration consent:|Agreed to processing|Marketing email\/SMS:|Share with partners\/JV:|\d{4}-\d\d-\d\dT[\d:.]+Z\)?$)/i.test(p)) return false;
-      if (/^Discount code:/i.test(p) && d.code && p.indexOf('(') < 0) return false;
-      return true;
-    });
-    /* 2 Dec 2026: plain lines - Odoo's website form escapes HTML in Notes and turns line breaks into paragraphs itself */
-    var txt = lines.join('\n');
-    if (extra.length) txt += '\n\nMessage:\n' + extra.join('\n');
-    fd.append('description', txt);
+    if (evId && nl.reg) fd.append('event_id', String(evId));
+    fd.append('description', nl.text);
     return fetch('/website/form/crm.lead', { method: 'POST', body: fd, credentials: 'same-origin', keepalive: true })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) { if (!j || !j.id) throw new Error('lead not saved'); return j; });
@@ -454,7 +498,7 @@
     try { bot = window.leadLooksLikeBot(data); } catch (e) {}
     if (bot && !/^Possible spam/.test(data.inquiry || '')) data.inquiry = 'Possible spam — ' + (data.inquiry || '');
     data._qid = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-    data._page = location.href; data._title = document.title;
+    data._page = location.href; data._title = document.title; data._ts = Date.now();
     qAdd(data);
     return deliver(data, false);
   };
