@@ -1434,7 +1434,7 @@ window.TRE_EVENTS = [
     for (var k in o) {
       var v = o[k];
       if (typeof v === 'string' && v.indexOf(DEAD) > -1 && (k === 'link' || k === 'url' || k === 'waitlistLink')) {
-        o[k] = BOOK;
+        o[k] = k === 'url' ? BOOK.slice(1) : BOOK;   /* main.js adds the leading / to button urls itself */
         if (o.linkText === 'See the 2027 cohort') o.linkText = 'Ask about the next cohort';
         if (o.label === 'See the 2027 cohort') o.label = 'Ask about the next cohort';
       } else fix(v);

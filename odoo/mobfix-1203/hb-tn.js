@@ -570,5 +570,8 @@
     var as = document.querySelectorAll('a[href="#register"]');
     for (var j = 0; j < as.length; j++) { as[j].setAttribute('href', '/events'); as[j].textContent = 'See upcoming events'; }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  /* the "passed" badge is drawn by the page's own script, so check again once the page has finished */
+  function later() { run(); setTimeout(run, 1500); setTimeout(run, 4000); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
+  window.addEventListener('load', run);
 })();
