@@ -1,0 +1,308 @@
+[
+ {
+  "id": 3549,
+  "origSha": "d00b46d5ffa2fece180c1707b197c9440c6d9962",
+  "origLen": 99292,
+  "newLen": 100290,
+  "notes": []
+ },
+ {
+  "id": 3564,
+  "origSha": "53187fcc74fb0cdafec84438740f19a8a1647a1a",
+  "origLen": 64250,
+  "newLen": 64855,
+  "notes": [
+   "data files removed"
+  ]
+ },
+ {
+  "id": 3565,
+  "origSha": "8c96bda8481727deba0571964e606253a2dedd66",
+  "origLen": 41711,
+  "newLen": 42316,
+  "notes": [
+   "data files removed"
+  ]
+ },
+ {
+  "id": 3566,
+  "origSha": "e6e17d741b260e78fcb254a297dba7bd3be03d54",
+  "origLen": 31931,
+  "newLen": 32671,
+  "notes": [
+   "data files removed"
+  ]
+ },
+ {
+  "id": 3567,
+  "origSha": "a616ec83dcedbea4714f3ffcfaa2858b6d63d44b",
+  "origLen": 28497,
+  "newLen": 29179,
+  "notes": [
+   "data files removed"
+  ]
+ },
+ {
+  "id": 3568,
+  "origSha": "242e503378afa1461d9c05c005dd05086669ddcc",
+  "origLen": 31466,
+  "newLen": 32455,
+  "notes": [
+   "data files removed"
+  ]
+ },
+ {
+  "id": 3569,
+  "origSha": "577f33c3626367929c54f3ad3c8189dc28cdd03a",
+  "origLen": 28406,
+  "newLen": 29000,
+  "notes": [
+   "data files removed"
+  ]
+ },
+ {
+  "id": 3570,
+  "origSha": "48fb6b8072d1d8e69e5477b80e74b7bf47f85ac9",
+  "origLen": 29649,
+  "newLen": 30762,
+  "notes": [
+   "data files removed"
+  ]
+ },
+ {
+  "id": 3571,
+  "origSha": "9d845e6366ebc2191c3ab1c8e2227906cd9e5315",
+  "origLen": 29197,
+  "newLen": 29819,
+  "notes": [
+   "data files removed"
+  ]
+ },
+ {
+  "id": 3572,
+  "origSha": "0273d004c7802bd862c6afce0644722469b0144b",
+  "origLen": 83180,
+  "newLen": 83785,
+  "notes": [
+   "data files removed"
+  ]
+ },
+ {
+  "id": 3573,
+  "origSha": "ebd5c525b53411a986a32b3ea7332fb88fb4b02b",
+  "origLen": 94090,
+  "newLen": 98908,
+  "notes": [
+   "data files removed"
+  ]
+ },
+ {
+  "id": 3574,
+  "origSha": "6690759dd566319a8865c0efc0e853215618a624",
+  "origLen": 65879,
+  "newLen": 66626,
+  "notes": []
+ },
+ {
+  "id": 3575,
+  "origSha": "468630a9de853012b0fca70bdf511cfd3f45c43c",
+  "origLen": 23565,
+  "newLen": 24254,
+  "notes": [
+   "noindex"
+  ]
+ },
+ {
+  "id": 3576,
+  "origSha": "8b8e525709bda1b914962b81ac59d3b5e261dabe",
+  "origLen": 23870,
+  "newLen": 24547,
+  "notes": [
+   "endDate 2026-10-28T21:30:00+08:00",
+   "past: eventStatus + offers removed",
+   "noindex"
+  ]
+ },
+ {
+  "id": 3577,
+  "origSha": "41fb4917d82f8123e29e05707a387f8c7cae5690",
+  "origLen": 23881,
+  "newLen": 24405,
+  "notes": [
+   "past: eventStatus + offers removed",
+   "noindex"
+  ]
+ },
+ {
+  "id": 3578,
+  "origSha": "d27425609a4a35cd5f8117e890a3ff8f9c347980",
+  "origLen": 23119,
+  "newLen": 23638,
+  "notes": [
+   "past: eventStatus + offers removed",
+   "noindex"
+  ]
+ },
+ {
+  "id": 3579,
+  "origSha": "a91ea50d5783a32818d9e6b63f4af6a19d3582ee",
+  "origLen": 22857,
+  "newLen": 23572,
+  "notes": [
+   "endDate 2026-10-08",
+   "past: eventStatus + offers removed",
+   "noindex"
+  ]
+ },
+ {
+  "id": 3580,
+  "origSha": "b6564a717b0dec37a5d8a61b32f0f26e9a694cf3",
+  "origLen": 21893,
+  "newLen": 22404,
+  "notes": [
+   "endDate 2026-09-01T21:00:00+08:00",
+   "past: eventStatus + offers removed",
+   "noindex"
+  ]
+ },
+ {
+  "id": 3581,
+  "origSha": "f8b3150b569b2e0e0dcc17110897acf17fff3edf",
+  "origLen": 23404,
+  "newLen": 23918,
+  "notes": [
+   "past: eventStatus + offers removed",
+   "noindex"
+  ]
+ },
+ {
+  "id": 3582,
+  "origSha": "a5d2709477006069efebdf1e8be3ec283511ccd7",
+  "origLen": 23846,
+  "newLen": 24319,
+  "notes": [
+   "past: eventStatus + offers removed",
+   "noindex"
+  ]
+ },
+ {
+  "id": 3583,
+  "origSha": "126be5624f9b7fbb571758a17f67dabaacbfa461",
+  "origLen": 24591,
+  "newLen": 25084,
+  "notes": [
+   "past: eventStatus + offers removed",
+   "noindex"
+  ]
+ },
+ {
+  "id": 3584,
+  "origSha": "430404867fae9ed3a741b4b50f39d8bb1b02e2ad",
+  "origLen": 22095,
+  "newLen": 22750,
+  "notes": [
+   "organizer -> TRE #org",
+   "past: eventStatus + offers removed",
+   "noindex"
+  ]
+ },
+ {
+  "id": 3585,
+  "origSha": "473bce98d78bf36826ce19ba3b39c26772fbc354",
+  "origLen": 22161,
+  "newLen": 22924,
+  "notes": [
+   "organizer -> TRE #org"
+  ]
+ },
+ {
+  "id": 3587,
+  "origSha": "2ced2510e3c5e32ff11e4a51b3816a26c7c9ee97",
+  "origLen": 24547,
+  "newLen": 25342,
+  "notes": [
+   "organizer -> TRE #org"
+  ]
+ },
+ {
+  "id": 3589,
+  "origSha": "ff9553176b2bead60dec99e2e89deecab6a38374",
+  "origLen": 84033,
+  "newLen": 85136,
+  "notes": []
+ },
+ {
+  "id": 3590,
+  "origSha": "38f4ff68356358a73fbab5c117c007ef2afe0949",
+  "origLen": 23092,
+  "newLen": 23841,
+  "notes": []
+ },
+ {
+  "id": 3591,
+  "origSha": "f220e0abcdd2845573c87685a603d1e9c707a2cb",
+  "origLen": 21485,
+  "newLen": 22232,
+  "notes": []
+ },
+ {
+  "id": 3592,
+  "origSha": "604d0061f44b7308dbe57dfc294607d28cc2f84e",
+  "origLen": 22577,
+  "newLen": 23324,
+  "notes": []
+ },
+ {
+  "id": 3593,
+  "origSha": "8911b01e1dd81df47c10563c40ae3a2fe5f98828",
+  "origLen": 22437,
+  "newLen": 23184,
+  "notes": []
+ },
+ {
+  "id": 3594,
+  "origSha": "a6726170f1339ac3ccc951839722dbcf25edcbd9",
+  "origLen": 71412,
+  "newLen": 72017,
+  "notes": [
+   "data files removed"
+  ]
+ },
+ {
+  "id": 4111,
+  "origSha": "b998fa2565fd5cb251e8b63a367c804bc0996b42",
+  "origLen": 24485,
+  "newLen": 25271,
+  "notes": [
+   "organizer HB added",
+   "noindex"
+  ]
+ },
+ {
+  "id": 4114,
+  "origSha": "0b06126051eb0db42ec26a4ebcdd603c7aa46fb5",
+  "origLen": 25406,
+  "newLen": 26148,
+  "notes": [
+   "noindex"
+  ]
+ },
+ {
+  "id": 4115,
+  "origSha": "bea30f1913c26d2bea32f72e3839d528f051f133",
+  "origLen": 25386,
+  "newLen": 26128,
+  "notes": [
+   "noindex"
+  ]
+ },
+ {
+  "id": 4116,
+  "origSha": "b4fb3d92ad30b4c28e59427a767e7d67fcc68eff",
+  "origLen": 24988,
+  "newLen": 25730,
+  "notes": [
+   "noindex"
+  ]
+ }
+]

@@ -1,0 +1,676 @@
+<t t-name="trex.page_events"><t t-set="html_data" t-value="{&quot;lang&quot;: &quot;en-SG&quot;}"/><t t-set="title">TRE™ Workshops &amp; Events — Singapore and Online</t><t t-set="x_icon" t-value="&quot;/web/content/1344/favicon.svg?unique=498c9593dca6&quot;"/><t t-set="head"><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="Upcoming TRE™ workshops, certification modules and online sessions in Singapore, Lisbon and online: dates, prices and how to register."/><link rel="canonical" href="https://www.tre-in-singapore.com/events"/><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"/><meta property="og:locale" content="en_SG"/><meta property="og:site_name" content="TRE™ in Singapore"/><meta property="og:type" content="website"/><meta property="og:title" content="TRE™ Workshops &amp; Events — Singapore and Online"/><meta property="og:description" content="Upcoming TRE™ workshops, certification modules and online sessions in Singapore, Lisbon and online: dates, prices and how to register."/><meta property="og:url" content="https://www.tre-in-singapore.com/events"/><meta property="og:image" content="https://www.tre-in-singapore.com/web/content/1454/events.jpg?unique=19b466b26dff"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="TRE™ Workshops &amp; Events — Singapore and Online"/><meta name="twitter:description" content="Upcoming TRE™ workshops, certification modules and online sessions in Singapore, Lisbon and online: dates, prices and how to register."/><meta name="twitter:image" content="https://www.tre-in-singapore.com/web/content/1454/events.jpg?unique=19b466b26dff"/><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.tre-in-singapore.com/#org","name":"TRE™ in Singapore","alternateName":["TRE Singapore","TRE in Singapore"],"url":"https://www.tre-in-singapore.com/","logo":{"@type":"ImageObject","url":"https://www.tre-in-singapore.com/web/content/1852/logo-tre-singapore.webp?unique=cd19cb802a95"},"image":"https://www.tre-in-singapore.com/web/content/1437/og-cover.jpg?unique=412c31512519","description":"The home of TRE™ (Tension and Trauma Releasing Exercises) in Singapore: certified providers, Global TRE™ Provider Certification, workshops, practice circles and resources.","telephone":"+81 80 6515 1778","address":{"@type":"PostalAddress","streetAddress":"50 Raffles Place, #30-00 Singapore Land Tower","addressLocality":"Singapore","postalCode":"048623","addressCountry":"SG"},"areaServed":{"@type":"Country","name":"Singapore"},"founder":{"@id":"https://www.hummingbeing.com/isabelle#person"},"parentOrganization":{"@type":"Organization","name":"Business &amp; Human Development Consulting Pte Ltd","alternateName":"BHD Asia","url":"https://bhdasia.com/","sameAs":["https://www.facebook.com/bhdasia/"]},"knowsAbout":["Tension and Trauma Releasing Exercises (TRE)","Neurogenic tremors","Nervous system regulation","Stress and trauma release","TRE provider certification"],"sameAs":["https://www.instagram.com/isabelleclausteixeira_bhd/","https://www.linkedin.com/in/isabelleclausteixeira/","https://www.youtube.com/@IsabelleClausTeixeira","https://www.facebook.com/bhdasia/"]},{"@type":"WebSite","@id":"https://www.tre-in-singapore.com/#website","url":"https://www.tre-in-singapore.com/","name":"TRE™ in Singapore","alternateName":"TRE Singapore","inLanguage":"en-SG","publisher":{"@id":"https://www.tre-in-singapore.com/#org"}},{"@type":"Person","@id":"https://www.hummingbeing.com/isabelle#person","name":"Isabelle Claus Teixeira","url":"https://www.tre-in-singapore.com/facilitators/isabelle-claus-teixeira","jobTitle":["Global TRE™ Certifying Trainer","ICF PCC Executive Coach","Mindfulness Teacher"],"image":"https://www.tre-in-singapore.com/web/content/1846/isabelle-her-story.webp?unique=d3f73ac777c7","sameAs":["https://www.linkedin.com/in/isabelleclausteixeira/","https://www.instagram.com/isabelleclausteixeira_bhd/","https://www.youtube.com/@IsabelleClausTeixeira","https://www.facebook.com/bhdasia/","https://bhdasia.com","https://www.hummingbeing.com/","https://www.tre-in-singapore.com/facilitators/isabelle-claus-teixeira","https://www.hummingbeing.com/isabelle"],"worksFor":{"@id":"https://www.tre-in-singapore.com/#org"},"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Global TRE™ Certifying Trainer","credentialCategory":"certification","recognizedBy":{"@type":"Organization","name":"TRE For All, Inc."}},{"@type":"EducationalOccupationalCredential","name":"ICF PCC Executive Coach","credentialCategory":"certification","recognizedBy":{"@type":"Organization","name":"International Coaching Federation (ICF)"}}]},{"@type":"CollectionPage","@id":"https://www.tre-in-singapore.com/events#webpage","url":"https://www.tre-in-singapore.com/events","name":"TRE™ Workshops &amp; Events — Singapore and Online","description":"Upcoming TRE™ workshops, certification modules and online sessions in Singapore, Lisbon and online: dates, prices and how to register.","isPartOf":{"@id":"https://www.tre-in-singapore.com/#website"},"about":{"@id":"https://www.tre-in-singapore.com/#org"},"inLanguage":"en-SG","primaryImageOfPage":{"@type":"ImageObject","url":"https://www.tre-in-singapore.com/web/content/1454/events.jpg?unique=19b466b26dff"},"breadcrumb":{"@id":"https://www.tre-in-singapore.com/events#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://www.tre-in-singapore.com/events#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.tre-in-singapore.com/"},{"@type":"ListItem","position":2,"name":"Events","item":"https://www.tre-in-singapore.com/events"}]},{"@type":"ItemList","@id":"https://www.tre-in-singapore.com/events#list","name":"Upcoming TRE™ events","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://www.tre-in-singapore.com/events/breath-as-medicine","name":"Breath as a medicine — Introduction to pranayama"},{"@type":"ListItem","position":2,"url":"https://www.tre-in-singapore.com/events/art-of-conscious-rest","name":"The Art of Conscious Rest — Experiencing deep relaxation through Yoga Nidra"},{"@type":"ListItem","position":3,"url":"https://www.tre-in-singapore.com/events/tre-module-1-lisbon-2027","name":"TRE™ Module 1 — Lisbon, Portugal (28–30 May 2027)"},{"@type":"ListItem","position":4,"url":"https://www.tre-in-singapore.com/events/tre-certification-lisbon-2027","name":"TRE™ Certification — Lisboa 2027 (Portugal cohort, Modules 1–3)"},{"@type":"ListItem","position":5,"url":"https://www.tre-in-singapore.com/events/tre-module-1-online-tre-scotland-2027","name":"TRE™ Module 1 ONLINE — with TRE Scotland (18–20 June 2027)"}]}]}</script><meta name="theme-color" content="#1c3d7a"/><link rel="icon" type="image/svg+xml" href="/web/content/1344/favicon.svg?unique=498c9593dca6"/><link rel="preload" href="/web/content/1059/plus-jakarta-sans-latin.woff2?unique=a389d97de580" as="font" type="font/woff2" crossorigin=""/><link rel="preload" href="/web/content/1055/inter-latin.woff2?unique=f11d729bb0a4" as="font" type="font/woff2" crossorigin=""/><link rel="stylesheet" href="/web/content/1049/style.css?unique=35e13cb1fcaa"/><link rel="stylesheet" href="/web/content/1048/layer.css?unique=6cb507975729"/><script>document.documentElement.classList.add('js');try{if(localStorage.getItem('tre-motion')==='paused')document.documentElement.classList.add('motion-paused')}catch(e){}(function(){try{var p=location.pathname,c=p.replace(/\/index\.html$/,'/').replace(/\.html$/,'');if(c!==p)history.replaceState(history.state,'',c+location.search+location.hash)}catch(e){}})();</script></t><t t-call="web.layout"><a class="sr-only" href="#main">Skip to content</a><header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="TRE™ in Singapore — home">
+      <img class="brand-logo" src="/web/content/1433/logo-tre-singapore-214.webp?unique=10a5b12dec27" srcset="/web/content/1433/logo-tre-singapore-214.webp?unique=10a5b12dec27 214w, /web/content/1434/logo-tre-singapore-321.webp?unique=87ead68fe5c1 321w" sizes="(max-width: 760px) 78px, 107px" alt="TRE™ in Singapore" width="107" height="58" decoding="async" loading="eager"/>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
+      <span/><span/><span/>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/education">Education</a>
+      <a href="/facilitators">Providers</a>
+      <a href="/events" class="active">Events</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact">Contact</a>
+      <a class="btn btn-primary btn-sm" href="/appointment/5">Book a call</a>
+    </nav>
+  </div>
+</header><main id="main">
+<style id="ev-css">
+/* =========================================================
+   EVENTS PAGE (ev-) — 2026-09-29
+   next-event band · calendar: timeline rail built from window.TRE_EVENTS,
+   segmented filters, agenda list (main.js cards restyled), quiet archive ·
+   four kinds of gathering · online-prep flow · close with both paths.
+   Everything is visible without JS and still under reduced motion.
+   ========================================================= */
+
+/* ---------- next upcoming event card + stats (modelled on bhdasia.com/events, 8 Nov 2026) ---------- */
+.ev-top{background:var(--cream);padding:var(--s7) 0}
+.ev-nc{background:#fff;border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:var(--s6) var(--s6) 0}
+.ev-nc-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5) var(--s7);align-items:center;padding-bottom:var(--s6)}
+.ev-nc-lbl{display:inline-flex;align-items:center;gap:.6rem;margin:0;font-family:var(--font-display);font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze)}
+.ev-nc-lbl::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--gold)}
+.ev-nc h2{margin:.55rem 0 .55rem;font-size:clamp(1.3rem,2.3vw,1.75rem);line-height:1.25}
+.ev-nc h2 a{color:var(--navy);text-decoration:none}
+.ev-nc h2 a:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.ev-nc-when,.ev-nc-tz{display:flex;gap:.5rem;align-items:flex-start;margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.ev-nc-tz{margin-top:.25rem;font-size:.86rem}
+.ev-nc-tz b{color:var(--navy);font-weight:600}
+.ev-nc-when svg,.ev-nc-tz svg{width:16px;height:16px;flex:0 0 16px;margin-top:3px;color:var(--bronze)}
+.ev-nc-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:var(--s5)}
+.ev-nc-acts .btn svg{width:16px;height:16px}
+.ev-nc .countdown{display:grid;grid-template-columns:repeat(4,minmax(72px,1fr));gap:.6rem}
+.ev-nc .countdown div{padding:.85rem .4rem;border:1px solid var(--line-2);border-radius:10px;background:var(--paper);text-align:center;box-shadow:none;min-width:0}
+.ev-nc .countdown b{display:block;font-family:var(--font-display);font-size:1.7rem;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums}
+.ev-nc .countdown span{display:block;margin-top:.45rem;font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ev-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
+.ev-stats li{display:flex;align-items:baseline;gap:.55rem;padding:var(--s4) var(--s3) var(--s4) 0;font-size:.86rem;color:var(--muted)}
+.ev-stats b{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+
+/* ---------- calendar head, filters, views ---------- */
+.ev-cal{padding-bottom:var(--s8)}
+.ev-cal-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:var(--s4) var(--s5);margin-bottom:var(--s5)}
+.ev-cal-head h2{margin:0}
+.ev-cal-head h2::after{content:"";display:block;width:44px;height:3px;margin-top:.65rem;border-radius:2px;background:var(--gold)}
+.ev-cal-sub{margin:.75rem 0 0;color:var(--muted);font-size:.95rem}
+.ev-cal-head #event-count{margin:.3rem 0 0;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ev-views{display:inline-flex;gap:2px;padding:4px;border:1px solid var(--line-2);border-radius:999px;background:var(--paper)}
+.ev-view{display:inline-flex;align-items:center;gap:.45rem;min-height:40px;padding:.45rem 1rem;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:600 .88rem/1 var(--font-body);cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.ev-view svg{width:15px;height:15px}
+.ev-view:hover{color:var(--navy)}
+.ev-view[aria-pressed="true"]{background:var(--gold-soft);color:var(--brown)}
+.ev-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s3) var(--s5);margin-bottom:var(--s3)}
+.ev-cal .filters{display:flex;flex-wrap:nowrap;gap:2px;width:max-content;max-width:100%;margin:0;padding:4px;border:1px solid var(--line-2);border-radius:999px;background:var(--paper);overflow-x:auto;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+.ev-cal .filters::-webkit-scrollbar{display:none}
+.ev-cal .filter-btn{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:.45rem 1rem;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font-weight:600;box-shadow:none;transform:none;transition:color .25s var(--ease),background-color .25s var(--ease)}
+.ev-cal .filter-btn:hover{transform:none;color:var(--navy);background:var(--blue-tint)}
+.ev-cal .filter-btn.active,.ev-cal .filter-btn.active:hover{background:var(--navy);color:#fff;box-shadow:none}
+.ev-cal .filter-btn .n{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:.5rem;padding:0 6px;border-radius:999px;background:var(--blue-tint);color:var(--navy);font-size:.74rem;font-variant-numeric:tabular-nums}
+.ev-cal .filter-btn.active .n{background:rgba(255,255,255,.2);color:#fff}
+.ev-showing{margin:0;font-size:.88rem;color:var(--muted)}
+.ev-note{display:flex;gap:.5rem;align-items:flex-start;max-width:none;margin:0 0 var(--s6);font-size:.84rem;line-height:1.55;color:var(--muted)}
+.ev-note svg{width:15px;height:15px;flex:0 0 15px;margin-top:3px;color:var(--bronze)}
+
+/* ---------- card grid: main.js renderCard markup in BHD-style columns ---------- */
+.ev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);align-items:stretch}
+.ev-grid .event-card{box-shadow:0 1px 2px rgba(19,43,86,.06);opacity:1;transform:none;animation:none}   /* perf: no per-card entrance on a long grid */
+.ev-grid .event-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-1)}
+.ev-grid .event-media{aspect-ratio:16/9;padding:10px;justify-content:flex-end;align-items:flex-end}
+.ev-grid .event-media.has-img::after{background:linear-gradient(180deg,rgba(15,31,61,0) 60%,rgba(15,31,61,.28) 100%)}
+.ev-grid .event-card:hover .event-media.has-img img{transform:scale(1.03)}
+.ev-grid .event-media .date-chip{padding:6px 9px;min-width:50px;border-radius:8px}
+.ev-grid .event-media .date-chip b{font-size:1.1rem}
+.ev-grid .event-media .date-chip span{font-size:.58rem}
+.ev-grid .event-body{padding:16px 18px 18px;gap:.5rem}
+.ev-grid .ev-tags{position:static;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.35rem;margin:0}
+.ev-grid .ev-tags .badge{margin:0;padding:.28rem .6rem;font-size:.66rem;background:var(--blue-tint);color:var(--navy)}
+.ev-grid .ev-tags .badge.cat{background:var(--gold-soft);color:var(--brown)}
+.ev-grid .event-status{font-size:.74rem}
+.ev-grid .event-body h3{font-size:1.06rem;line-height:1.32}
+.ev-grid .event-body h3 a{text-decoration:none}
+.ev-grid .event-meta{font-size:.85rem;gap:.2rem}
+.ev-grid .event-meta .m-time,.ev-grid .event-meta .m-who{display:none}
+.ev-grid .event-meta li span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ev-grid .event-meta svg{margin-top:2px;width:15px;height:15px;flex-basis:15px}
+.ev-grid .event-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.88rem;line-height:1.55}
+.ev-grid .event-foot{flex-direction:column;align-items:stretch;gap:.7rem;padding-top:.8rem}
+.ev-grid .event-price{font-size:1.05rem}
+.ev-grid .event-foot .actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.ev-grid .event-foot .actions &gt; :only-child{grid-column:1/-1}
+.ev-grid .event-foot .btn{width:100%;min-width:0;justify-content:center;white-space:normal;text-align:center;line-height:1.2;padding-left:.7rem;padding-right:.7rem}
+.ev-grid .event-foot .btn-primary{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:none}
+.ev-grid .event-foot .btn-primary:hover{background:var(--navy-deep);border-color:var(--navy-deep);color:#fff}
+.ev-grid .event-card.is-past .event-media img{filter:saturate(.35)}
+.ev-grid .event-empty{grid-column:1/-1}
+.ev-month{grid-column:1/-1;display:flex;align-items:center;gap:.9rem;margin:var(--s5) 0 0;font-size:1.05rem;color:var(--bronze)}
+.ev-month::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.ev-month:first-child{margin-top:0}
+.ev-past{margin-top:var(--s8);padding-top:var(--s6);border-top:1px solid var(--line-2)}
+.ev-past h2{margin:0 0 var(--s5);font-size:1.4rem;color:var(--ink-2)}
+.ev-foot-note{max-width:80ch;margin:var(--s6) 0 0;font-size:.84rem;line-height:1.6;color:var(--muted)}
+
+/* ---------- four kinds of gathering ---------- */
+.ev-kinds-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;grid-template-areas:"photo head" "photo list";column-gap:var(--s8);align-items:start}
+.ev-kinds h2{grid-area:head;margin:0 0 var(--s4)}
+.ev-kinds-photo{grid-area:photo;aspect-ratio:4/5}
+.ev-kinds-list{grid-area:list}
+.ev-kind{position:relative;display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-areas:"tag title" "tag text" "tag link";column-gap:var(--s5);padding:var(--s5) 0 var(--s5)}
+.ev-kind::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:0 50%;transition:transform 1.2s var(--ease-out),background-color .26s var(--ease);transition-delay:calc(var(--k,0) * 110ms),0s}
+.ev-kinds-list.ev-pre .ev-kind::before{transform:scaleX(0)}
+.ev-kind:hover::before{background:var(--gold)}
+.ev-kind .badge{grid-area:tag;justify-self:start;align-self:start;margin-top:.22rem;padding:0;border-radius:0;background:none;color:var(--brown);font-family:var(--font-display);font-size:.86rem;font-weight:700;letter-spacing:0;text-transform:none}
+.ev-kind h3{grid-area:title;margin:0 0 .35rem;font-size:1.2rem}
+.ev-kind p{grid-area:text;margin:0;color:var(--ink-2)}
+.ev-kind .link-arrow{grid-area:link;justify-self:start;margin-top:.2rem}
+
+/* ---------- online preparation: drawn flow ---------- */
+.ev-prep-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head flow" "photo inperson";gap:var(--s8);align-items:start}
+.ev-prep-head{grid-area:head;align-self:stretch}
+.ev-prep-stick{position:sticky;top:104px}
+.ev-prep-head h2{margin-bottom:var(--s4)}
+.ev-prep-head p{margin:0;font-size:1.06rem;line-height:1.65;color:var(--ink-2)}
+.ev-flow{grid-area:flow;position:relative;padding:.35rem 0 0 58px}
+.ev-flow-line{position:absolute;left:19px;top:24px;width:4px;height:calc(100% - 70px);overflow:visible;pointer-events:none}
+.ev-flow-line path{fill:none;stroke-width:1.5;stroke-linecap:round}
+.ev-flow-line .trk{stroke:var(--line)}
+.ev-flow-line .ink{stroke:var(--gold);stroke-dasharray:var(--len,1000);stroke-dashoffset:calc(var(--len,1000) * (1 - var(--p,1)))}
+.ev-steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s6)}
+.ev-steps li{position:relative;font-size:1rem;line-height:1.65;color:var(--ink-2)}
+.ev-steps strong{margin-right:.15rem;font-family:var(--font-display);font-size:1.1rem;color:var(--navy)}
+.ev-dot{position:absolute;left:-58px;top:-8px;width:42px;height:42px;display:grid;place-items:center;pointer-events:none}
+.ev-dot::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1.75px var(--bronze);transition:background-color .7s var(--ease-out),box-shadow .7s var(--ease-out)}
+.ev-dot.on::before{background:var(--gold);box-shadow:inset 0 0 0 1.75px var(--bronze),0 0 0 6px rgba(201,164,92,.16)}
+.ev-flow-end{position:relative;margin-top:var(--s6)}
+.ev-flow-end .ev-dot{top:2px}
+.ev-flow-end .ev-dot::before{width:18px;height:18px;box-shadow:inset 0 0 0 1.75px var(--navy)}
+.ev-flow-end .ev-dot.on::before{background:var(--navy);box-shadow:inset 0 0 0 1.75px var(--navy),0 0 0 6px rgba(28,61,122,.1)}
+.ev-flow-end .btn-row{margin-top:0}
+.ev-inp-photo{grid-area:photo;aspect-ratio:16/10}
+.ev-inp-photo img{object-position:50% 70%}
+.ev-inperson{grid-area:inperson;align-self:center;max-width:62ch}
+.ev-inperson h3{margin:0 0 .5rem}
+.ev-inperson p{margin:0 0 .8rem;font-size:.95rem;line-height:1.65;color:var(--ink-2)}
+.ev-inperson p:last-child{margin-bottom:0}
+
+/* ---------- close: both paths ---------- */
+.ev-closewrap{padding:var(--s4) 0 var(--s9)}
+.ev-close.cta-band{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);align-items:center;gap:var(--s7);padding:var(--s7);background:linear-gradient(120deg,var(--navy-ink),var(--navy-deep) 55%,var(--navy))}
+.ev-close h2{margin:0 0 .6rem;max-width:20ch}
+.ev-close .ev-close-main p{max-width:54ch}
+.ev-close .btn-row{margin-top:var(--s5)}
+.ev-close-next{padding-left:var(--s7);border-left:1px solid rgba(255,255,255,.14)}
+.ev-close-lbl{display:inline-flex;align-items:center;gap:.55rem;font-size:.84rem;font-weight:600;color:var(--gold)}
+.ev-close .ev-close-title{margin:.55rem 0 .2rem;max-width:none;font-family:var(--font-display);font-size:1.14rem;font-weight:700;line-height:1.35;color:#fff}
+.ev-close .ev-close-sub{margin:0;max-width:none;font-size:.9rem;line-height:1.5;color:var(--on-navy-2)}
+.ev-close .ev-close-title:empty,.ev-close .ev-close-sub:empty{display:none}
+.ev-close-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.3rem;margin-top:var(--s4)}
+.ev-close .link-arrow{color:#fff}
+.ev-close .link-arrow::after{background:var(--gold)}
+.ev-close .link-arrow:hover{color:var(--gold)}
+
+/* ---------- tablet ---------- */
+@media (max-width:1000px){
+  .ev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ev-nc-main{grid-template-columns:1fr}
+  .ev-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ev-top{padding:var(--s5) 0}
+  .ev-nc{padding:var(--s5) var(--s4) 0}
+  .ev-nc .countdown{grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
+  .ev-nc .countdown b{font-size:1.4rem}
+  .ev-nc-acts .btn{flex:1 1 auto;justify-content:center}
+  .ev-grid{grid-template-columns:1fr}
+  .ev-grid .event-foot .actions{grid-template-columns:1fr}
+  .ev-grid .event-foot .actions .btn-primary,.ev-grid .event-foot .actions .btn-navy{order:-1}
+  .ev-stats li{padding-right:var(--s2)}
+}
+@media (max-width:1020px){
+  .ev-close.cta-band{grid-template-columns:1fr;gap:var(--s6)}
+  .ev-close-next{padding:var(--s5) 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.14)}
+}
+@media (max-width:1000px){
+  .ev-cal .filters{width:auto;margin:0 calc(-1 * var(--s5)) var(--s5);padding:4px var(--s5);border:0;border-radius:0;background:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--s5);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 26px),transparent)}
+  .ev-cal .filter-btn{min-height:44px;box-shadow:inset 0 0 0 1px var(--line);scroll-snap-align:start}
+  .ev-cal .filter-btn.active{box-shadow:none}
+}
+@media (max-width:900px){
+  .ev-kinds-in{grid-template-columns:1fr;grid-template-areas:"head" "photo" "list"}
+  .ev-kinds-photo{aspect-ratio:4/3;margin-bottom:var(--s4)}
+  .ev-prep-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "flow" "photo" "inperson";gap:var(--s6)}
+  .ev-prep-stick{position:static}
+  .ev-inp-photo{margin-top:var(--s3)}
+}
+/* ---------- phones ---------- */
+@media (max-width:760px){
+  .ev-cal-head{margin-bottom:var(--s4)}
+  .ev-kind{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title tag" "text text" "link link";column-gap:var(--s3);padding:var(--s4) 0}
+  .ev-kind .badge{margin-top:.3rem;font-size:.78rem}
+  .ev-flow{padding-left:50px}
+  .ev-dot{left:-50px}
+  .ev-flow-line{left:17px}
+  .ev-flow-end .btn-row{flex-direction:column;align-items:stretch}
+  .ev-flow-end .btn{white-space:normal;text-align:center;line-height:1.3}   /* 320px phones: "Read the full set-up guide" wraps instead of widening the page */
+  .ev-close.cta-band{padding:var(--s6) var(--s5)}
+  .ev-closewrap{padding-bottom:var(--s8)}
+}
+
+/* ---------- reduced motion: still and complete ---------- */
+@media (prefers-reduced-motion:reduce){
+  .ev-node.is-next::before{opacity:.8;transform:translate(-50%,-50%)}
+  .ev-plot .ev-pre{opacity:1}
+  .ev-node.ev-pre i{transform:none}
+  .ev-kinds-list.ev-pre .ev-kind::before{transform:none}
+}
+@media print{.ev-plot .ev-pre{opacity:1}.ev-node.ev-pre i{transform:none}}
+/* finish review: "Next event" folds into the title line instead of sitting above it */
+.ev-close-lbl::before{display:none}
+.ev-close-lbl{display:inline;margin-right:.35rem}
+.ev-close-lbl::after{content:" ·"}
+.ev-close-lbl + .ev-close-title{display:inline}
+.ev-close-title + .ev-close-sub{margin-top:.35rem}
+</style>
+
+<!-- ===== HERO (modelled on hummingbeing.com/events.html) ===== -->
+<section class="page-hero hx hx-events" style="--fx:62%;--fy:60%;--fx-m:70%">
+  <div class="hx-wash" aria-hidden="true"/>
+  <canvas class="hx-tremor" aria-hidden="true"/>
+  <div class="container hx-inner">
+      <h1>TRE™ Events <em>&amp;amp; Sessions</em></h1>
+      <p>Group workshops, TRE™ sessions, certification modules and community gatherings — in Singapore, Europe and online.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/appointment/5">Book a free discovery call</a>
+        <a class="btn btn-ghost-light" href="#calendar">Browse events</a>
+      </div>
+      <p class="prep">Joining online? Prepare your space first — <a href="#online-prep">camera positioning, what to bring, lighting, dress code and joining on Zoom</a>.</p>
+  </div>
+</section>
+
+<!-- ===== NEXT UPCOMING EVENT + STATS (modelled on bhdasia.com/events; main.js fills the title, date and digits) ===== -->
+<section class="ev-top" aria-labelledby="countdown-title">
+  <div class="container">
+    <div class="ev-nc countdown-bar">
+      <div class="ev-nc-main">
+        <div class="ev-nc-copy">
+          <p class="ev-nc-lbl">Next upcoming event</p>
+          <h2><a id="countdown-title" href="/events/breath-as-medicine">Breath as a medicine — Introduction to pranayama</a></h2>
+          <p class="ev-nc-when"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="countdown-sub">Tuesday 15 December 2026 · Zoom (link shared with registered participants)</span></p>
+          <p class="ev-nc-tz" data-ev-tz="" hidden=""><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Starts in your time zone: <b data-ev-tz-t=""/></span></p>
+          <div class="ev-nc-acts">
+            <a class="btn btn-navy btn-sm" id="countdown-link" href="https://www.hummingbeing.com/event-breath-as-medicine" target="_blank" rel="noopener">Register</a>
+            <a class="btn btn-outline btn-sm" data-ev-view="" href="/events/breath-as-medicine">View event</a>
+            <button type="button" class="btn btn-outline btn-sm" data-ev-ics="" hidden=""><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>Add to calendar</button>
+          </div>
+        </div>
+        <div class="countdown" id="countdown" aria-live="off">
+          <div><b id="cd-d">0</b><span>Days</span></div>
+          <div><b id="cd-h">00</b><span>Hours</span></div>
+          <div><b id="cd-m">00</b><span>Mins</span></div>
+          <div><b id="cd-s">00</b><span>Secs</span></div>
+        </div>
+      </div>
+      <ul class="ev-stats" data-ev-stats="" aria-label="At a glance"/>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UPCOMING EVENTS: counted filters · grid / by month · card grid (main.js renders the cards from events-data.js) ===== -->
+<section class="section ev-cal" id="calendar">
+  <div class="container">
+    <div class="ev-cal-head">
+      <div>
+        <h2 id="ev-cal-h">Upcoming Events</h2>
+        <p class="ev-cal-sub">Singapore, Lisbon &amp;amp; online · 2026–2027 · Led by Isabelle Claus Teixeira</p>
+        <p id="event-count"/>
+      </div>
+      <div class="ev-views" role="group" aria-label="Layout">
+        <button type="button" class="ev-view" data-ev-mode="grid" aria-pressed="true"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Grid</button>
+        <button type="button" class="ev-view" data-ev-mode="month" aria-pressed="false"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>By month</button>
+      </div>
+    </div>
+
+    <div class="ev-bar">
+      <div class="filters" role="tablist" aria-label="Filter events">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" aria-controls="events-grid">All events</button>
+        <button class="filter-btn" data-filter="certification" role="tab" aria-selected="false" aria-controls="events-grid">Certification</button>
+        <button class="filter-btn" data-filter="speakers" role="tab" aria-selected="false" aria-controls="events-grid">Speakers events</button>
+      </div>
+      <p class="ev-showing" data-ev-showing="" aria-live="polite"/>
+    </div>
+    <p class="ev-note"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>All ticket sales are final: tickets are non-refundable and non-cancellable.</span></p>
+
+    <div class="event-grid ev-grid" id="events-grid">
+      <!-- rendered from assets/js/events-data.js -->
+      <noscript><div class="event-empty" style="grid-column:1/-1">Please enable JavaScript to view the events calendar, or email <span>bonjour@bhd<span style="display:none">-no-spam</span>asia.com</span> for the latest dates.</div></noscript>
+    </div>
+
+    <div id="past-events" class="ev-past" hidden="">
+      <h2>Past and sold out events</h2>
+      <div class="event-grid ev-grid" id="past-grid"/>
+<div class="container rec-static"><h2>All TRE™ events</h2><h3>Upcoming</h3><ul><li><a href="/events/breath-as-medicine">Breath as a medicine — Introduction to pranayama</a> — Tuesday 15 December 2026 · Online · S$88</li><li><a href="/events/art-of-conscious-rest">The Art of Conscious Rest — Experiencing deep relaxation through Yoga Nidra</a> — Sunday 24 January 2027 · Online · S$88</li><li><a href="/events/tre-module-1-lisbon-2027">TRE™ Module 1 — Lisbon, Portugal (28–30 May 2027)</a> — Friday 28 – Sunday 30 May 2027 · Lisboa, Portugal · From €739</li><li><a href="/events/tre-certification-lisbon-2027">TRE™ Certification — Lisboa 2027 (Portugal cohort, Modules 1–3)</a> — Module 1 28–30 May · Module 2 1–4 Jun · Module 3 22–24 Oct 2027 · Lisboa, Portugal · From €2,949</li><li><a href="/events/tre-module-1-online-tre-scotland-2027">TRE™ Module 1 ONLINE — with TRE Scotland (18–20 June 2027)</a> — Friday 18 – Sunday 20 June 2027 · Online (Zoom) · From £488</li></ul><h3>Past and sold out events</h3><ul><li><a href="/events/tre-provider-certification-singapore">Become a Certified TRE™ Provider — Singapore (Modules 1–3)</a> — Aug 2026 – Feb 2027 · Module 1: 29–30 Aug · Module 2: 26–27 Sep · Module 3: 20–21 Feb 2027 · Singapore · S$3,699</li><li><a href="/events/tre-module-3-singapore">TRE™ Module 3 — Teaching TRE™ to Groups</a> — Saturday 20 – Sunday 21 February 2027 · Singapore</li><li><a href="/events/the-body-in-the-room">The Body in the Room — Integrating TRE™ and Somatic Practice into Psychotherapy</a> — Wednesday 25 November 2026 · Online · S$88</li><li><a href="/events/feminine-masculine-energetics-corporate">Navigating Feminine &amp;amp; Masculine Energetics Inside Corporate Structures</a> — Wednesday 28 October 2026 · Online</li><li><a href="/events/from-shaking-to-shaping-bucharest">From Shaking to Shaping — Use of TRE™ in a Coaching Context</a> — Tuesday 20 October &amp;amp; Saturday 24 October 2026 · Bucharest, Romania · €97</li><li><a href="/events/tre-module-1-bucharest">TRE™ Module 1 — Bucharest, Romania (in English)</a> — Thursday 15 – Saturday 17 October 2026 · Bucharest, Romania · From €739</li><li><a href="/events/from-shaking-to-shaping-online">From Shaking to Shaping — Live Online Workshop</a> — Thursday 8 October 2026 · Online</li><li><a href="/events/tre-module-2-singapore">TRE™ Module 2 — Teaching TRE™ to One Person</a> — Saturday 26 – Sunday 27 September 2026 · Singapore</li><li><a href="/events/from-shaking-to-shaping-online-sep3">From Shaking to Shaping — Online (3 September 2026)</a> — Thursday 3 September 2026 · Online · €89</li><li><a href="/events/internal-alchemy-singapore">Internal Alchemy — Introductory Workshop</a> — Tuesday 1 September 2026 · Singapore · S$79</li><li><a href="/events/nervous-system-regulation-coaches-singapore">Nervous System Regulation &amp;amp; Self-Induced Neurogenic Tremoring — For Coaches</a> — 29 &amp;amp; 30 August 2026 · Singapore · S$1,290</li></ul></div>
+    </div>
+
+    <p class="ev-foot-note">Venues in Singapore are confirmed on registration. Times are Singapore time (SGT, UTC+8) unless stated otherwise; Lisbon events are in Lisbon time (UTC+1); the Scotland online module is in UK time. Listings mirror <a href="https://www.hummingbeing.com/events" target="_blank" rel="noopener">hummingbeing.com/events</a>.</p>
+  </div>
+</section>
+
+<!-- ===== FOUR KINDS OF GATHERING: a real room beside a quiet list ===== -->
+<section class="section bg-cream ev-kinds">
+  <div class="container ev-kinds-in">
+    <h2>Four kinds of gathering</h2>
+    <figure class="lx-media ev-kinds-photo">
+      <img src="/web/content/1406/module2-sep2026-3-1200.webp?unique=8b1a2cf98610" srcset="/web/content/1408/module2-sep2026-3-600.webp?unique=c69fdd4b1889 600w, /web/content/1406/module2-sep2026-3-1200.webp?unique=8b1a2cf98610 1200w" sizes="(max-width: 900px) 92vw, 440px" width="1200" height="1600" alt="Sharing circle — TRE™ Module 2, September 2026" loading="lazy" decoding="async" data-parallax="18"/>
+      <figcaption>Sharing circle — TRE™ Module 2, September 2026</figcaption>
+    </figure>
+    <div class="ev-kinds-list">
+      <article class="ev-kind" style="--k:0"><span class="badge badge-navy">Certification</span><h3>Modules 1–3</h3><p>Two-day in-person intensives, each followed by four online sessions. The pathway to becoming a Global TRE™ Certified Provider.</p><a class="link-arrow" href="/education#certification">Pathway</a></article>
+      <article class="ev-kind" style="--k:1"><span class="badge badge-gold">Workshop</span><h3>Themed workshops</h3><p>Evening and weekend sessions with Isabelle and visiting Global TRE™ trainers — for coaches, teams and curious beginners.</p></article>
+      <article class="ev-kind" style="--k:2"><span class="badge badge-green">Community</span><h3>Practice circles</h3><p>Peer sessions for providers and trainees: shared tremoring, case discussion and supervision questions. Announced here when scheduled.</p></article>
+      <article class="ev-kind" style="--k:3"><span class="badge badge-orange">Coaching</span><h3>TRE™ coaching</h3><p>One-to-one sessions online or in Singapore, 60–90 minutes, for a personalised introduction or deeper work.</p><a class="link-arrow" href="/facilitators">Providers</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ONLINE PREP (summary — the full guide lives on online-session-guide): a drawn flow that ends at the guide ===== -->
+<section class="section ev-prep" id="online-prep">
+  <div class="container ev-prep-in">
+    <div class="ev-prep-head">
+      <div class="ev-prep-stick">
+        <h2>Preparing for your online TRE™ session</h2>
+        <p>Online sessions and group classes run on Zoom. Everything your facilitator can offer you comes through the camera, so a few minutes of set-up makes all the difference.</p>
+      </div>
+    </div>
+
+    <div class="ev-flow" data-ev-flow="">
+      <svg class="ev-flow-line" viewbox="0 0 4 1000" preserveaspectratio="none" aria-hidden="true" focusable="false"><path class="trk" d="M2 0V1000"/><path class="ink" d="M2 0V1000"/></svg>
+      <ol class="ev-steps">
+        <li><span class="ev-dot" aria-hidden="true"/><strong>Camera:</strong> we must see you head to toe — standing and on the mat. Device about 2–2.5 m away, landscape, at hip height, to the side of your mat.</li>
+        <li><span class="ev-dot" aria-hidden="true"/><strong>Kit:</strong> a yoga mat, wireless headphones (required in group classes), good lighting, loose light-coloured trousers, water and cushions within reach.</li>
+        <li><span class="ev-dot" aria-hidden="true"/><strong>Safety:</strong> someone you trust nearby, with their name and phone number on your consent form.</li>
+        <li><span class="ev-dot" aria-hidden="true"/><strong>Zoom:</strong> install the app, sign in with the email you registered with, test camera and microphone, and join through the app a few minutes early.</li>
+      </ol>
+      <div class="ev-flow-end">
+        <span class="ev-dot" aria-hidden="true"/>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/online-session-guide">Read the full set-up guide</a>
+          <a class="btn btn-outline" href="https://www.hummingbeing.com/online-tre-session-guide.pdf?v=2" target="_blank" rel="noopener">Download the PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="lx-media ev-inp-photo">
+      <img src="/web/content/1420/tre-module1-2026-1200.webp?unique=4ae245517ab4" srcset="/web/content/1422/tre-module1-2026-600.webp?unique=45343c29adc8 600w, /web/content/1420/tre-module1-2026-1200.webp?unique=4ae245517ab4 1200w" sizes="(max-width: 900px) 92vw, 440px" width="1200" height="2133" alt="TRE™ Module 1 — January 2026" loading="lazy" decoding="async" data-parallax="12"/>
+      <figcaption>TRE™ Module 1 — January 2026</figcaption>
+    </figure>
+    <div class="ev-inperson">
+      <h3>For in-person events in Singapore</h3>
+      <p>Mats, blankets and water are provided unless the event page says otherwise. Please arrive 10 minutes early. The exact address and directions are sent with your confirmation.</p>
+      <p>Still have a question about your set-up, the space, the camera or the kit? Ask before your session rather than on the day. <a href="https://wa.me/818065151778" target="_blank" rel="noopener">WhatsApp us</a> or email <span>bonjour@bhd<span style="display:none">-no-spam</span>asia.com</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLOSE: both paths — the next event (register) and a call (certification intake) ===== -->
+<section class="ev-closewrap">
+  <div class="container">
+    <div class="cta-band ev-close reveal">
+      <div class="ev-close-main">
+        <h2>Bring TRE™ to your team or community</h2>
+        <p>Private group sessions, lunch-and-learns, offsite modules and multi-week programmes for organisations in Singapore. We also co-host events with studios, clinics and practitioner networks.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contact?interest=event">Enquire about a private event</a>
+          <a class="btn btn-ghost-light" href="/appointment/5">Book a call</a>
+        </div>
+      </div>
+      <div class="ev-close-next" data-ev-close-next="">
+        <span class="ev-close-lbl">Next event</span>
+        <p class="ev-close-title" data-ev-next-title=""/>
+        <p class="ev-close-sub" data-ev-next-sub=""/>
+        <div class="ev-close-acts">
+          <a class="btn btn-light btn-sm" href="#calendar" data-ev-next-link="">Register</a>
+          <a class="link-arrow" href="#calendar">Browse events</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* Events page layer (ev-), 8 Nov 2026: next-event card + stats, counted filters, Grid / By month,
+   drawn online-prep flow, close panel. main.js owns the data
+   rendering (cards, countdown, filters); this script only reads the same data. */
+(function () {
+  'use strict';
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var DAY = 864e5;
+  var ARROW_DOWN = '&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"&gt;&lt;path d="M12 5v14M6 13l6 6 6-6"/&gt;&lt;/svg&gt;';
+  var L, REDUCED, lastPointer = 'mouse';
+
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $all(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+  function clamp(v, a, b) { return v &lt; a ? a : v &gt; b ? b : v; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&amp;&lt;&gt;"']/g, function (c) { return { '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '"': '&amp;quot;', "'": '&amp;#39;' }[c]; }); }
+  function parseDate(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(iso || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3], m[4] ? +m[4] : 0, m[5] ? +m[5] : 0) : null; }
+  function dayStart(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function isExternal(u) { return /^https?:/.test(u || ''); }
+
+  /* the same reading of events-data.js as main.js (past / sold out / in progress) */
+  function readEvents() {
+    var now = new Date();
+    return (window.TRE_EVENTS || []).map(function (ev, i) {
+      var s = parseDate(ev.start); if (!s) return null;
+      var e = ev.end ? parseDate(ev.end) : null; if (!e) e = s;
+      var end = new Date(dayStart(e).getTime() + DAY - 1), past = end &lt; now;
+      return { ev: ev, i: i, start: s, s0: dayStart(s), e0: dayStart(e), end: end, past: past, soldOut: !!ev.soldOut, live: !past &amp;&amp; s &lt; now, cat: ev.category || '', region: String(ev.region || '').toLowerCase() };
+    }).filter(Boolean);
+  }
+  function statusOf(x) {                 /* the card status lines of main.js */
+    if (x.past) return ['past', 'Completed'];
+    if (x.soldOut) return ['soldout', 'Sold out · waitlist open'];
+    if (x.live) return ['progress', 'In progress · later modules open'];
+    if (x.ev.sample) return ['sample', 'Sample listing · details to confirm'];
+    if (x.ev.isNew) return ['new', 'New'];
+    return ['live', 'Registration open'];
+  }
+  function matches(x, f) {               /* mirrors the main.js filter tabs */
+    if (f === 'past') return x.past || x.soldOut;
+    if (f === 'all') return true;        /* upcoming in the list, past and sold out in the archive below it */
+    if (x.past || x.soldOut) return false;
+    if (f === 'certification') return x.cat === 'Certification';
+    if (f === 'speakers') return !!x.ev.speakers;
+    if (f === 'community') return x.cat === 'Community';
+    if (f === 'workshop') return x.cat === 'Workshop';
+    return x.region === f;
+  }
+  function nextOf(list) {                /* the countdown's "next event" */
+    var now = new Date();
+    var up = list.filter(function (x) { return !x.past; }).sort(function (a, b) { if (a.soldOut !== b.soldOut) return a.soldOut ? 1 : -1; return a.start - b.start; });
+    var ns = up.filter(function (x) { return x.start &gt; now; });
+    return ns.filter(function (x) { return !x.ev.sample; })[0] || ns[0] || null;
+  }
+  /* =========================================================
+     NEXT EVENT CARD (bhdasia.com/events layout): view link, the visitor's own clock,
+     an .ics download and the stats row. main.js fills the title, date, digits and Register.
+     ========================================================= */
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function norm() { return window.TRE_normaliseEvents ? window.TRE_normaliseEvents(window.TRE_EVENTS || []) : []; }
+  function nextNorm(evs) {               /* the same choice as the main.js countdown */
+    var t = new Date();
+    var open = evs.filter(function (e) { return e._start &gt; t &amp;&amp; !e._off; }).sort(function (a, b) {
+      if (!!a._soldOut !== !!b._soldOut) return a._soldOut ? 1 : -1; return a._start - b._start;
+    });
+    return open.filter(function (e) { return !e.sample; })[0] || open[0] || null;
+  }
+  function detail(ev) { return ev.slug &amp;&amp; window.TRE_recUrl ? window.TRE_recUrl('events', ev.slug) : (ev.link || '#calendar'); }
+  function hm(iso) { var m = /T(\d{2}):(\d{2})/.exec(iso || ''); return m ? +m[1] * 60 + +m[2] : null; }
+  function icsStamp(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+  function ymd(iso, plusDays) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + (plusDays || 0))); return d.toISOString().slice(0, 10).replace(/-/g, ''); }
+  function icsText(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
+  function downloadIcs(ev) {
+    var timed = hm(ev.start) != null, lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TRE in Singapore//Events//EN', 'BEGIN:VEVENT',
+      'UID:' + (ev.slug || 'event') + '@tre-in-singapore.com', 'DTSTAMP:' + icsStamp(new Date())];
+    if (timed) {
+      var sameDay = (ev.end || '').slice(0, 10) === ev.start.slice(0, 10), mins = sameDay &amp;&amp; hm(ev.end) != null ? hm(ev.end) - hm(ev.start) : 120;
+      lines.push('DTSTART:' + icsStamp(ev._start), 'DTEND:' + icsStamp(new Date(ev._start.getTime() + Math.max(30, mins) * 60000)));
+    } else lines.push('DTSTART;VALUE=DATE:' + ymd(ev.start), 'DTEND;VALUE=DATE:' + ymd(ev.end || ev.start, 1));
+    var url = new URL(detail(ev), location.href).href;
+    lines.push('SUMMARY:' + icsText(ev.title), 'LOCATION:' + icsText(ev.venue || ev.location), 'DESCRIPTION:' + icsText((ev.description || '') + '\n' + url), 'URL:' + url, 'END:VEVENT', 'END:VCALENDAR');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
+    a.download = (ev.slug || 'tre-event') + '.ics'; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function initNextCard(evs) {
+    var nx = nextNorm(evs); if (!nx) return;
+    var u = detail(nx), view = $('[data-ev-view]'), t = $('#countdown-title');
+    if (view) view.href = u;
+    if (t) t.href = u;
+    if (hm(nx.start) != null &amp;&amp; window.Intl) {
+      var tz = $('[data-ev-tz]'), out = $('[data-ev-tz-t]');
+      try {
+        out.textContent = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(nx._start);
+        tz.hidden = false;
+      } catch (e) { }
+    }
+    var ics = $('[data-ev-ics]'); if (ics) { ics.hidden = false; ics.addEventListener('click', function () { downloadIcs(nx); }); }
+  }
+  function initStats(up) {
+    var box = $('[data-ev-stats]'); if (!box) return;
+    var places = {};
+    up.forEach(function (e) { var l = /online/i.test(e.location || '') ? 'Online' : String(e.location || '').split(',')[0].trim(); if (l) places[l] = 1; });
+    var cert = up.filter(function (e) { return e.category === 'Certification'; }).length;
+    var spk = up.filter(function (e) { return e.speakers; }).length;
+    var st = [[up.length, 'Upcoming events'], [cert, 'Certification programmes'], [Object.keys(places).length, 'Locations incl. online'], [spk, 'Guest speaker events']];
+    box.innerHTML = st.map(function (s) { return '&lt;li&gt;&lt;b&gt;' + s[0] + '&lt;/b&gt;&lt;span&gt;' + esc(s[1]) + '&lt;/span&gt;&lt;/li&gt;'; }).join('');
+  }
+
+  /* =========================================================
+     CARD GRID: counted filters, "showing" line, tags under the poster, Grid / By month
+     (main.js renders the cards; this decorates each render)
+     ========================================================= */
+  function initGrid(evs) {
+    var grid = $('#events-grid'), past = $('#past-grid'); if (!grid) return;
+    var up = evs.filter(function (e) { return !e._past &amp;&amp; !e._soldOut; });
+    var gone = evs.filter(function (e) { return e._past || e._soldOut; });
+    var count = {
+      all: up.length,
+      certification: up.filter(function (e) { return e.category === 'Certification'; }).length,
+      speakers: up.concat(gone).filter(function (e) { return e.speakers; }).length
+    };
+    $all('.ev-cal .filter-btn').forEach(function (b) {
+      var f = b.getAttribute('data-filter'); if (count[f] == null || $('.n', b)) return;
+      var n = document.createElement('span'); n.className = 'n'; n.textContent = count[f]; b.appendChild(n);
+    });
+    var c = $('#event-count');
+    var byTitle = {}; evs.forEach(function (e) { byTitle[e.title] = e; });
+    var mode = 'grid'; try { if (localStorage.getItem('tre-ev-mode') === 'month') mode = 'month'; } catch (e) { }
+    var busy = false, mo = null;
+    function label() { var a = $('.ev-cal .filter-btn.active'); return a ? a.firstChild.textContent.trim() : ''; }
+    function decorate(root, months) {
+      $all('.ev-month', root).forEach(function (h) { h.remove(); });
+      var lastKey = '';
+      $all('.event-card', root).forEach(function (card) {
+        var b = $('.event-media .badges', card), body = $('.event-body', card);
+        if (b &amp;&amp; body) { b.className = 'badges ev-tags'; body.insertBefore(b, body.firstChild); }
+        if (!months) return;
+        var a = $('h3 a', card), ev = a &amp;&amp; byTitle[a.textContent];
+        var m = ev &amp;&amp; /^(\d{4})-(\d{2})/.exec(ev.start || ''); if (!m) return;
+        var key = m[1] + m[2];
+        if (key !== lastKey) { var h = document.createElement('h3'); h.className = 'ev-month'; h.textContent = MONTHS_LONG[+m[2] - 1] + ' ' + m[1]; card.parentNode.insertBefore(h, card); lastKey = key; }
+      });
+    }
+    function refresh() {
+      if (busy) return; busy = true;
+      decorate(grid, mode === 'month');
+      if (past) decorate(past, false);
+      var n = $all('.event-card', grid).length, f = ($('.ev-cal .filter-btn.active') || {}).getAttribute ? $('.ev-cal .filter-btn.active').getAttribute('data-filter') : 'all';
+      var s = $('[data-ev-showing]');
+      if (s) s.textContent = f === 'all' ? 'Showing all ' + n + ' upcoming events' : 'Showing ' + n + ' ' + label().toLowerCase().replace(/( events)?$/, ' events');
+      if (mo) mo.takeRecords();          /* our own month headings are not a new render */
+      busy = false;
+    }
+    if (c) c.innerHTML = '&lt;b&gt;' + up.length + '&lt;/b&gt; upcoming · &lt;b&gt;' + gone.length + '&lt;/b&gt; past &amp;amp; sold out';
+    $all('[data-ev-mode]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-ev-mode') === mode ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        mode = b.getAttribute('data-ev-mode');
+        $all('[data-ev-mode]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        try { localStorage.setItem('tre-ev-mode', mode); } catch (e) { }
+        refresh();
+      });
+    });
+    mo = 'MutationObserver' in window ? new MutationObserver(function () { refresh(); }) : null;
+    if (mo) mo.observe(grid, { childList: true });
+    refresh();
+  }
+
+  /* =========================================================
+     ONLINE PREP — the line follows the reader: it is drawn down to the step that is
+     crossing the reading zone (62% of the viewport); each step's node fills as the line
+     reaches it and the last node is the guide. Reduced motion: drawn and filled at once.
+     ========================================================= */
+  function initFlow() {
+    var flow = $('[data-ev-flow]'); if (!flow) return;
+    var svg = $('.ev-flow-line', flow), ink = $('.ink', svg), dots = $all('.ev-dot', flow), fr = [];
+    ink.style.setProperty('--len', 1000);
+    function layout() {
+      var box = flow.getBoundingClientRect(), a = dots[0].getBoundingClientRect(), b = dots[dots.length - 1].getBoundingClientRect();
+      var top = a.top + a.height / 2 - box.top, bot = b.top + b.height / 2 - box.top, h = Math.max(1, bot - top);
+      svg.style.top = top.toFixed(1) + 'px'; svg.style.height = h.toFixed(1) + 'px';
+      fr = dots.map(function (d) { var r = d.getBoundingClientRect(); return (r.top + r.height / 2 - box.top - top) / h; });
+      update();
+    }
+    function update() {
+      var p = 1;
+      if (!REDUCED) { var r = svg.getBoundingClientRect(); p = clamp((window.innerHeight * 0.62 - r.top) / Math.max(1, r.height), 0, 1); }
+      ink.style.setProperty('--p', p.toFixed(4));
+      dots.forEach(function (d, i) { d.classList.toggle('on', p &gt; 0 &amp;&amp; p &gt;= fr[i] - 0.005); });
+    }
+    var tick = false;
+    window.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; update(); }); }, { passive: true });
+    window.addEventListener('resize', layout, { passive: true });
+    if (document.fonts &amp;&amp; document.fonts.ready) document.fonts.ready.then(layout);
+    layout();
+  }
+
+  /* four kinds: the hairlines draw in as the list arrives */
+  function initKinds() {
+    var list = $('.ev-kinds-list'); if (!list || REDUCED) return;
+    var r = list.getBoundingClientRect(); if (r.top &lt; window.innerHeight * 0.9) return;
+    list.classList.add('ev-pre');
+    L.onVisible(list, function (en, isIn) { if (isIn) list.classList.remove('ev-pre'); }, { once: true, threshold: 0.12 });
+    setTimeout(function () { list.classList.remove('ev-pre'); }, 9000);
+  }
+
+  /* close: the same next event as the countdown */
+  function initClose(next) {
+    var box = $('[data-ev-close-next]'); if (!box || !next) return;
+    $('[data-ev-next-title]', box).textContent = next.ev.title;
+    $('[data-ev-next-sub]', box).textContent = next.ev.dateText + ' · ' + (next.ev.venue || next.ev.location || '');
+    var a = $('[data-ev-next-link]', box);
+    if (a &amp;&amp; next.ev.link) { a.href = next.ev.link; if (isExternal(next.ev.link)) { a.target = '_blank'; a.rel = 'noopener'; } }
+  }
+
+  function init() {
+    L = window.TRELayer || { reduced: window.matchMedia &amp;&amp; matchMedia('(prefers-reduced-motion: reduce)').matches, onVisible: function (el, cb) { cb(null, true); } };
+    REDUCED = !!L.reduced;
+    var list = readEvents(), next = nextOf(list), evs = norm();
+    try { initNextCard(evs); } catch (e) { }
+    try { initStats(evs.filter(function (e) { return !e._past &amp;&amp; !e._soldOut; })); } catch (e) { }
+    try { initGrid(evs); } catch (e) { }
+    initFlow();
+    initKinds();
+    initClose(next);
+  }
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); });
+})();
+</script>
+</main><footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-wordmark">TRE™ in Singapore</span>
+        <p>Release stress, strengthen resilience, improve wellbeing. The home of TRE™ practitioners, trainees and first-timers in Singapore.</p>
+              <div class="socials" aria-label="Social media">
+        <a href="https://www.instagram.com/isabelleclausteixeira_bhd/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.linkedin.com/in/isabelleclausteixeira/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewbox="0 0 24 24" fill="currentColor"><path d="M6.5 8.5H3.5V21h3V8.5zM5 3.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5zM21 13.6c0-3.4-1.8-5.3-4.5-5.3-2 0-3 1.1-3.5 1.9V8.5h-3V21h3v-6.6c0-1.7.6-2.9 2.2-2.9 1.5 0 1.9 1.2 1.9 2.9V21H21v-7.4z"/></svg></a>
+        <a href="https://www.youtube.com/@IsabelleClausTeixeira" target="_blank" rel="noopener" aria-label="YouTube"><svg viewbox="0 0 24 24" fill="currentColor"><path d="M23 7.2c-.3-1.2-1.1-2-2.3-2.3C18.9 4.5 12 4.5 12 4.5s-6.9 0-8.7.4C2.1 5.2 1.3 6 1 7.2.6 9 .6 12 .6 12s0 3 .4 4.8c.3 1.2 1.1 2 2.3 2.3 1.8.4 8.7.4 8.7.4s6.9 0 8.7-.4c1.2-.3 2-1.1 2.3-2.3.4-1.8.4-4.8.4-4.8s0-3-.4-4.8zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg></a>
+        <a href="https://www.facebook.com/bhdasia/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewbox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+      </div>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/events">Events</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/education">Education</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/online-session-guide">Online session guide</a></li>
+          <li><a href="/facilitators">Providers</a></li>
+          <li><a href="/facilitators#get-listed">Get listed</a></li>
+          <li><a href="/education#certification">Certification</a></li>
+          <li><a href="https://www.hummingbeing.com/" target="_blank" rel="noopener">HummingBeing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul class="footer-contact">
+          <li><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>bonjour@bhd<span style="display:none">-no-spam</span>asia.com</span></li>
+          <li><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg><a href="https://wa.me/818065151778" target="_blank" rel="noopener">+81 80 6515 1778 (WhatsApp)</a></li>
+          <li><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Business &amp;amp; Human Development Consulting Pte Ltd<br/>50 Raffles Place, Singapore Land Tower <span class="nowrap">#30-00,</span> Singapore 048623</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year="">2026</span> Business &amp;amp; Human Development Consulting Pte Ltd · TRE™ in Singapore. TRE™ is a registered trademark of TRE For All, Inc. Method created by Dr. David Berceli.</p>
+      <p class="footer-powered">Powered by <a href="https://technext.asia" target="_blank" rel="noopener">TechNext</a></p>
+    </div>
+  </div>
+</footer><a class="wa-float" href="https://wa.me/818065151778" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewbox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+</a><script>window.TRE_STATIC={"events":["tre-provider-certification-singapore","breath-as-medicine","art-of-conscious-rest","tre-module-3-singapore","intro-tre-singapore-2027","shaking-to-shaping-singapore-2027","tre-provider-certification-2027-singapore","tre-module-1-lisbon-2027","tre-certification-lisbon-2027","tre-module-1-online-tre-scotland-2027","the-body-in-the-room","feminine-masculine-energetics-corporate","from-shaking-to-shaping-bucharest","tre-module-1-bucharest","from-shaking-to-shaping-online","tre-module-2-singapore","from-shaking-to-shaping-online-sep3","internal-alchemy-singapore","nervous-system-regulation-coaches-singapore"],"facilitators":["isabelle-claus-teixeira","yan","nikki-tay","rina-ho"]};</script><script>window.TRE_EVENT_POSTS={};</script><script>window.TRE_IMG={"assets/img/events/event-body-in-the-room.webp":[1920,1080,[480,960],0],"assets/img/events/card-event-body-in-the-room.webp":[1920,1080,[480,960],0],"assets/img/events/event-body-in-the-room-portrait.webp":[1080,1350,[540],0],"assets/img/events/event-breath-as-medicine.webp":[1493,840,[480,960],0],"assets/img/events/card-event-breath-as-medicine.webp":[1920,1080,[480,960],0],"assets/img/events/event-breath-as-medicine-portrait.webp":[1080,1350,[540],0],"assets/img/events/event-art-of-conscious-rest.webp":[1920,1080,[480,960],0],"assets/img/events/card-event-art-of-conscious-rest.webp":[1920,1080,[480,960],0],"assets/img/events/event-art-of-conscious-rest-portrait.webp":[1080,1350,[540],0],"assets/img/events/event-intro-tre-singapore-2027.webp":[1920,1080,[480,960],0],"assets/img/events/event-intro-tre-singapore-2027-poster.webp":[1080,1350,[540],0],"assets/img/events/event-shaking-to-shaping-singapore.webp":[1920,1080,[480,960],0],"assets/img/events/event-shaking-to-shaping-singapore-poster.webp":[1080,1350,[540],0],"assets/img/events/event-certification-2027.webp":[1920,1080,[480,960],0],"assets/img/events/card-event-certification-2027.webp":[1920,1080,[480,960],0],"assets/img/events/event-certification-2027-poster-v3.webp":[1080,1350,[540],0],"assets/img/events/event-tre-module1-online-scotland.webp":[1920,1080,[480,960],0],"assets/img/events/event-tre-module1-online-scotland-portrait.webp":[1080,1350,[540],0],"assets/img/events/event-lisbon-module1.webp":[1920,1080,[480,960],0],"assets/img/events/event-lisbon-module1-poster.webp":[1080,1350,[540],0],"assets/img/events/event-lisbon-certification.webp":[1920,1080,[480,960],0],"assets/img/events/event-lisbon-certification-poster.webp":[1080,1350,[540],0],"assets/img/events/event-certification-2027-growth.webp":[1920,1080,[480,960],0],"assets/img/events/event-certification-2027-foundational.webp":[1920,1080,[480,960],0],"assets/img/events/event-certification-2027-refresher.webp":[1920,1080,[480,960],0],"assets/img/events/event-transform-practice.webp":[1920,1080,[480,960],0],"assets/img/events/card-event-transform-practice.webp":[1920,1080,[480,960],0],"assets/img/events/event-shaking-to-shaping.webp":[1920,1080,[480,960],0],"assets/img/events/card-event-shaking-to-shaping.webp":[1920,1080,[480,960],0],"assets/img/events/card-event-shaking-to-shaping-sep3.webp":[1920,1080,[480,960],0],"assets/img/events/event-shaking-online.webp":[1920,1080,[480,960],0],"assets/img/events/card-event-shaking-online.webp":[1920,1080,[480,960],0],"assets/img/events/event-feminine-masculine.webp":[1920,1080,[480,960],0],"assets/img/events/card-event-feminine-masculine.webp":[1920,1080,[480,960],0],"assets/img/events/event-feminine-masculine-portrait.webp":[1080,1350,[540],0],"assets/img/events/event-bucharest-module1.webp":[1920,1080,[480,960],0],"assets/img/events/card-event-bucharest-module1.webp":[1920,1080,[480,960],0],"assets/img/events/event-nervous-system.webp":[1920,1080,[480,960],0],"assets/img/events/card-event-nervous-system.webp":[1920,1080,[480,960],0],"assets/img/events/event-internal-alchemy.webp":[1920,1080,[480,960],0],"assets/img/events/card-event-internal-alchemy.webp":[1920,1080,[480,960],0],"assets/img/facilitators/isabelle-her-story.webp":[850,1280,[160,400],0],"assets/img/facilitators/gallery-isabelle-teaching-tre.webp":[1200,1600,[400,800],0],"assets/img/facilitators/gallery-isabelle-students-module1-may2026.webp":[1600,1200,[400,800,1200],0],"assets/img/facilitators/gallery-tre-module1-2026.webp":[1600,2844,[400,800,1200],0],"assets/img/facilitators/gallery-ws-1.webp":[1600,1200,[400,800,1200],0],"assets/img/facilitators/gallery-danang-tre-conference-nov2025.webp":[1600,1200,[400,800,1200],0],"assets/img/facilitators/gallery-dinner-david-berceli-founders.webp":[929,959,[400,800],0],"assets/img/facilitators/gallery-asia-tre-trainers-david.webp":[1600,1380,[400,800,1200],0],"assets/img/facilitators/gallery-isabelle-vietnam-tre.webp":[1368,1368,[400,800,1200],0],"assets/img/facilitators/gallery-uk-tre-providers.webp":[1200,1600,[400,800],0],"assets/img/facilitators/gallery-ws-2.webp":[1200,1600,[400,800],0],"assets/img/facilitators/isabelle-global-journey.webp":[850,1280,[400],0],"assets/img/facilitators/yan.webp":[1600,1066,[160,400,800],0],"assets/img/facilitators/nikki-tay.webp":[1254,1254,[160,400,800],0],"assets/img/facilitators/rina-ho.webp":[1000,1000,[160,400,800],0]};window.TRE_HERO_AVIF=[];</script><script src="/web/content/1465/events-data.js?unique=d46858c0a32f"/><script src="/web/content/1466/facilitators-data.js?unique=4f158bdd539f"/><script src="/web/content/1468/main.js?unique=771c9e1eb3f8"/><script src="/web/content/1860/gdpr-consent.js?unique=09908d9c597e"/><script src="/web/content/1467/layer.js?unique=a18426c2acc8"/><script src="/web/content/1463/chatbot.js?unique=cb7593877423" defer="defer"/></t></t>
