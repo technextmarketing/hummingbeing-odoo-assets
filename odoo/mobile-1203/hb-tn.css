@@ -1286,3 +1286,20 @@ html body :is(.tn-dark,.ecx,footer) :is(input,select,textarea):focus-visible{out
   html body footer .foot-legal{display:flex!important;text-align:left!important;justify-content:flex-start!important;gap:0 4px!important;font-size:12px!important;flex-wrap:wrap}
   html body footer .foot-legal a,html body footer .foot-legal span{padding:6px 6px 6px 0!important;font-size:12px!important}
 }
+
+/* 3 Dec 2026 (owner): every HB form looks like the home free-call form */
+
+/* 3 Dec 2026 (owner): every HB form follows the home free-call form —
+   label above the field ("Your name *", red star), "Fields marked * are required.", same fields, same consent text */
+html body .tn-req-note{margin:0 0 12px!important;font:400 14.5px/1.55 'Lato',system-ui,sans-serif!important;color:#242e42!important}
+html body :is(.evtl-form .evtl-field,.bk-form .bk-fld)>label{position:static!important;display:block!important;margin:0 0 6px!important;font:600 13.5px/1.25 'Lato',system-ui,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:#242e42!important;white-space:normal!important;overflow:visible!important;transform:none!important}
+html body :is(.evtl-form .evtl-field,.bk-form .bk-fld)>label i{font-style:normal;font-weight:600;color:#b3261e}
+html body :is(.evtl-form .evtl-field,.bk-form .bk-fld) :is(input,select,textarea){min-height:46px!important;padding:10px 14px!important;font:400 16px/1.4 'Lato',system-ui,sans-serif!important;color:#242e42!important;background-color:#fff!important;border:1px solid rgba(36,46,66,.2)!important;border-radius:6px!important;box-shadow:none}
+html body .bk-form .bk-fld select{padding-right:2.4rem!important}
+html body .bk-form .bk-fld textarea{min-height:120px!important}
+html body .bk-form .bk-fld::before,html body .bk-form .bk-st{display:none!important}
+html body .bk-form .bk-bad :is(input,select,textarea){border-color:#c0392b!important}
+html body .evtl-form .evtl-field,html body .bk-form .form-group{margin-bottom:14px!important}
+html body :is(.evtl-form,.bk-form) label:has(>input[data-gdpr]){font-size:12px!important;line-height:1.45!important;color:#5f6472!important}
+html body :is(.evtl-form,.bk-form) .gdpr-note{font-size:11.5px!important;line-height:1.45!important;color:#5f6472!important}
+html body :is(.evtl-form,.bk-form) .gdpr-req{color:#b3261e}
