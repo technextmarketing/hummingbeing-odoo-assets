@@ -1,0 +1,198 @@
+/* HummingBeing - Discovery Call booking (Odoo appointment type 5, website 2 only).
+   Loaded only on /appointment/5 pages and its /calendar/view confirmation page (view hbx.appointment_brand).
+   Brand: navy #242E42 / deep #1A2030, gold #F5A623, CTA #E8951A, cream #FAFAF8, tint #FDF3E1,
+   Playfair Display headings, Lato text. TechNext, 2 Dec 2026. */
+:root{--hbap-navy:#242E42;--hbap-deep:#1A2030;--hbap-ink2:#3a4a66;--hbap-gold:#F5A623;--hbap-cta:#E8951A;--hbap-cta-h:#D9850F;
+--hbap-cream:#FAFAF8;--hbap-tint:#FDF3E1;--hbap-sand:#F5EDDC;--hbap-line:rgba(36,46,66,.10);--hbap-line2:rgba(36,46,66,.16);
+--hbap-mute:#5f6472;--hbap-red:#b3261e;--hbap-ease:cubic-bezier(.23,1,.32,1);
+--hbap-head:"Playfair Display",Georgia,serif;--hbap-text:Lato,system-ui,-apple-system,"Segoe UI",sans-serif}
+
+/* ---------- hero band (server markup: .hbap-hero) ---------- */
+.hbap-hero{background:radial-gradient(70% 90% at 50% 0%,rgba(245,166,35,.16),transparent 65%),var(--hbap-deep);color:#fff;
+  text-align:center;padding:calc(var(--xev-top,84px) + 44px) 20px 30px;font-family:var(--hbap-text)}
+#wrapwrap>.hbap-hero+main{padding-top:0!important}
+.hbap-hero .hbap-eyebrow{display:block;margin:0 0 12px;font:700 12px/1.3 var(--hbap-text);letter-spacing:.12em;text-transform:uppercase;color:var(--hbap-gold)}
+.hbap-hero h1{margin:0 auto 12px;max-width:16ch;font:700 clamp(30px,4.6vw,48px)/1.08 var(--hbap-head);letter-spacing:-.01em;color:#fff}
+.hbap-hero h1 em{font-style:italic;color:var(--hbap-gold)}
+.hbap-hero p{margin:0 auto;max-width:580px;font-size:16px;line-height:1.65;color:rgba(255,255,255,.82)}
+.hbap-steps{list-style:none;display:flex;justify-content:center;gap:8px;margin:26px auto 0;padding:0;flex-wrap:wrap}
+.hbap-steps li{display:flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border:1px solid rgba(255,255,255,.18);border-radius:100px;
+  font:700 12px/1 var(--hbap-text);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.hbap-steps li b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.35);font-size:11px;letter-spacing:0}
+.hbap-steps li.is-done{color:rgba(255,255,255,.85)}
+.hbap-steps li.is-done b{background:rgba(245,166,35,.22);border-color:var(--hbap-gold);color:var(--hbap-gold)}
+.hbap-steps li.is-on{color:#fff;border-color:var(--hbap-gold);background:rgba(245,166,35,.12)}
+.hbap-steps li.is-on b{background:var(--hbap-gold);border-color:var(--hbap-gold);color:var(--hbap-deep)}
+
+/* ---------- page ground + cards ---------- */
+#wrapwrap .o_wappointment_wrap{background:var(--hbap-cream);font-family:var(--hbap-text);color:#3d4250;padding:28px 0 56px}
+#wrapwrap .o_wappointment_wrap > .container-lg,#wrapwrap .o_wappointment_wrap > .container{max-width:1120px}
+#wrapwrap .o_wappointment_wrap .row.g-0.my-4{margin-top:0!important;margin-bottom:0!important;align-items:flex-start}
+#wrapwrap .o_wappointment_wrap .o_appointment_info,
+#wrapwrap .o_wappointment_wrap .o_appointment_attendee_form,
+#wrapwrap .o_wappointment_wrap .o_appointment_validation_details > .col-md-8{
+  background:#fff;border:1px solid var(--hbap-line);border-radius:18px;box-shadow:0 1px 2px rgba(26,32,48,.06);padding:clamp(20px,3.4vw,36px)}
+#wrapwrap .o_wappointment_wrap .col-md-8.pe-md-5{padding-right:0!important}
+@media (min-width:768px){
+  #wrapwrap .o_wappointment_wrap .col-md-8.pe-md-5,#wrapwrap .o_wappointment_wrap .col-12.col-md-8.pe-md-5{width:calc(66.666% - 12px);margin-right:24px}
+  #wrapwrap .o_wappointment_wrap .o_appointment_details_column{width:calc(33.333% - 12px)}
+}
+#wrapwrap .o_wappointment_wrap h1,#wrapwrap .o_wappointment_wrap h2,#wrapwrap .o_wappointment_wrap .h4,#wrapwrap .o_wappointment_wrap h5.o_appointment_month_name{font-family:var(--hbap-head);color:var(--hbap-navy);letter-spacing:-.005em}
+#wrapwrap .o_wappointment_wrap .o_appointment_info > .o_wappointment_type_options > h1{display:none}
+.hbap-card-h{margin:0 0 4px;font:700 22px/1.25 var(--hbap-head);color:var(--hbap-navy)}
+.hbap-card-sub{margin:0 0 18px;font-size:14.5px;line-height:1.55;color:var(--hbap-mute)}
+.hbap-sec{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font:700 17px/1.2 var(--hbap-head);color:var(--hbap-navy)}
+.hbap-sec b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--hbap-gold);color:var(--hbap-cta);font:700 12px/1 var(--hbap-text)}
+
+/* labels */
+#wrapwrap .o_wappointment_wrap .o_appointment_calendar label.h6,
+#wrapwrap .o_wappointment_wrap #slotsList > .h6,
+#wrapwrap .o_appointment_attendee_form .form-label,
+#wrapwrap .o_appointment_attendee_form label.fw-normal{display:block;margin:0 0 7px;font:700 11.5px/1.3 var(--hbap-text);letter-spacing:.1em;text-transform:uppercase;color:var(--hbap-ink2)}
+
+/* ---------- step 1: date picker ---------- */
+#wrapwrap .o_wappointment_wrap .o_appointment_calendar .row.mb-2 .col-sm-6{margin-top:0!important}
+#wrapwrap .o_wappointment_wrap button[name=dateDropdownBtn]{min-height:46px;border:1px solid var(--hbap-line2);border-radius:10px;background-color:var(--hbap-cream);color:var(--hbap-navy);font:600 15px/1.3 var(--hbap-text)!important;padding:10px 40px 10px 14px}
+#wrapwrap .o_wappointment_wrap #calendar{border:1px solid var(--hbap-line)!important;border-radius:16px!important;background:#fff!important}
+#wrapwrap .o_wappointment_wrap #calendarHeader{border-bottom:1px solid var(--hbap-line)!important;padding:14px 16px!important}
+#wrapwrap .o_wappointment_wrap .o_appointment_month_name{font-size:20px;font-weight:700}
+#wrapwrap .o_wappointment_wrap .o_js_calendar_navigate{width:38px;height:38px;border-radius:50%;border:1px solid var(--hbap-line2);color:var(--hbap-navy);display:grid;place-items:center;padding:0}
+#wrapwrap .o_wappointment_wrap .o_js_calendar_navigate:hover{border-color:var(--hbap-gold);color:var(--hbap-cta);background:var(--hbap-tint)}
+#wrapwrap .o_wappointment_wrap #calendar table{border-collapse:separate;border-spacing:0}
+#wrapwrap .o_wappointment_wrap #calendar th,#wrapwrap .o_wappointment_wrap #calendar thead td{font:700 11px/1 var(--hbap-text);letter-spacing:.1em;text-transform:uppercase;color:var(--hbap-mute);padding:14px 0 6px}
+#wrapwrap .o_wappointment_wrap #calendar td{background:transparent!important;color:var(--hbap-navy)}
+#wrapwrap .o_wappointment_wrap #calendar td.o_weekend{background:transparent!important}
+#wrapwrap .o_wappointment_wrap #calendar .o_day_wrapper:not(.d-none){border-radius:10px!important;font:600 15px/1 var(--hbap-text);min-height:42px;display:flex!important;align-items:center;justify-content:center;margin:4px!important;padding:0!important}
+#wrapwrap .o_wappointment_wrap #calendar .o_day_wrapper.opacity-50{color:#a0a4ae;opacity:1!important}
+#wrapwrap .o_wappointment_wrap #calendar .o_slot_day{background:var(--hbap-tint)!important;border:1px solid rgba(245,166,35,.38)!important;color:var(--hbap-navy)!important;font-weight:700;
+  transition:background-color .18s var(--hbap-ease),border-color .18s var(--hbap-ease),transform .14s var(--hbap-ease)}
+#wrapwrap .o_wappointment_wrap #calendar .o_slot_day:hover{border-color:var(--hbap-cta)!important;background:#fbe6c2!important}
+#wrapwrap .o_wappointment_wrap #calendar .o_slot_day:active{transform:scale(.96)}
+#wrapwrap .o_wappointment_wrap #calendar .o_slot_day.active{background:var(--hbap-cta)!important;border-color:var(--hbap-cta)!important;color:#fff!important;box-shadow:0 6px 16px rgba(232,149,26,.28)}
+#wrapwrap .o_wappointment_wrap #calendar td.o_today .o_day_wrapper::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--hbap-gold)}
+#wrapwrap .o_wappointment_wrap #calendar .o_slot_day.active::after{background:#fff}
+/* times */
+#wrapwrap .o_wappointment_wrap #slotsList{margin-top:6px}
+#wrapwrap .o_wappointment_wrap .o_slots_list{gap:8px!important}
+#wrapwrap .o_wappointment_wrap .o_slot_hours{min-height:46px;border:1px solid var(--hbap-line2)!important;border-radius:10px;background:#fff;color:var(--hbap-navy)!important;font:700 14.5px/1 var(--hbap-text);
+  transition:background-color .18s var(--hbap-ease),border-color .18s var(--hbap-ease),transform .14s var(--hbap-ease)}
+#wrapwrap .o_wappointment_wrap .o_slot_hours:hover{border-color:var(--hbap-cta)!important;background:var(--hbap-tint)}
+#wrapwrap .o_wappointment_wrap .o_slot_hours:active{transform:scale(.97)}
+#wrapwrap .o_wappointment_wrap .o_slot_hours.active{background:var(--hbap-cta)!important;border-color:var(--hbap-cta)!important;color:#fff!important}
+.hbap-tz{margin:10px 0 0;font-size:13px;color:var(--hbap-mute)}
+
+/* ---------- buttons (HB CTA) ---------- */
+#wrapwrap .o_wappointment_wrap .btn-primary,
+#wrapwrap .o_wappointment_wrap button[name=submitSlotInfoSelected]{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border:0;border-radius:8px;
+  background:var(--hbap-cta)!important;color:#fff!important;font:800 13px/1 var(--hbap-text)!important;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 8px 20px rgba(232,149,26,.25);
+  transition:background-color .2s var(--hbap-ease),transform .14s var(--hbap-ease),opacity .2s}
+#wrapwrap .o_wappointment_wrap .btn-primary:hover{background:var(--hbap-cta-h)!important;transform:translateY(-1px)}
+#wrapwrap .o_wappointment_wrap .btn-primary:active{transform:scale(.97)}
+#wrapwrap .o_wappointment_wrap .btn-primary::after{content:"";width:14px;height:14px;flex:0 0 auto;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#wrapwrap .o_wappointment_wrap .btn-primary.btn-sm::after,#wrapwrap .o_wappointment_wrap .o_appointment_copy_link::after{display:none}
+#wrapwrap .o_wappointment_wrap .btn-primary.disabled,#wrapwrap .o_wappointment_wrap .btn-primary:disabled,
+#wrapwrap .o_wappointment_wrap .gdpr-locked{opacity:.45!important;cursor:not-allowed!important;filter:grayscale(.35);box-shadow:none;transform:none!important}
+#wrapwrap .o_wappointment_wrap button:focus-visible,#wrapwrap .o_wappointment_wrap a:focus-visible,#wrapwrap .o_wappointment_wrap .o_day_wrapper:focus-visible{outline:3px solid var(--hbap-gold);outline-offset:3px}
+
+/* ---------- right column ---------- */
+#wrapwrap .o_appointment_details_column_inner{gap:16px}
+.hbap-isa{background:#fff;border:1px solid var(--hbap-line);border-radius:18px;padding:26px 22px 22px;text-align:center;box-shadow:0 1px 2px rgba(26,32,48,.06)}
+.hbap-isa img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:3px solid #fff;box-shadow:0 0 0 2px var(--hbap-gold);margin:0 auto 12px;display:block}
+.hbap-isa h3,#wrapwrap .hbap-isa h3{margin:0;font:700 18px/1.3 var(--hbap-head);color:var(--hbap-navy)}
+.hbap-isa .hbap-role{margin:6px 0 12px;font:700 11px/1.3 var(--hbap-text);letter-spacing:.14em;text-transform:uppercase;color:var(--hbap-ink2)}
+.hbap-isa blockquote{margin:0;padding:12px 0 0;border:0;border-top:2px solid var(--hbap-gold);background:none;width:auto;font:italic 400 14.5px/1.6 var(--hbap-head);color:#3d4250}
+.hbap-facts{background:#fff;border:1px solid var(--hbap-line);border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(26,32,48,.06)}
+#wrapwrap .o_appointment_details_column .hbap-facts .oi{color:var(--hbap-cta)!important;background:transparent!important}
+#wrapwrap .o_appointment_details_column .hbap-facts .h6{display:none}
+#wrapwrap .o_appointment_details_column .hbap-facts span,#wrapwrap .o_appointment_details_column .hbap-facts .fw-semibold{font-weight:700;color:var(--hbap-navy)}
+#wrapwrap .o_appointment_details_column .o_appointment_intro{margin-top:12px!important;padding-top:12px;border-top:1px solid var(--hbap-line);font-size:13.5px;line-height:1.55;color:var(--hbap-mute)}
+#wrapwrap .o_appointment_details_column .o_appointment_intro p{margin:0}
+.hbap-wa{background:radial-gradient(90% 120% at 100% 0%,rgba(245,166,35,.18),transparent 60%),var(--hbap-navy);color:#fff;border-radius:18px;padding:22px}
+#wrapwrap .hbap-wa h3{margin:0 0 6px;font:700 18px/1.3 var(--hbap-head);color:#fff!important}
+.hbap-wa p{margin:0 0 14px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.8)}
+.hbap-wa a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:var(--hbap-cta);color:#fff!important;font:800 12px/1 var(--hbap-text);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.hbap-wa a:hover{background:var(--hbap-cta-h)}
+
+/* ---------- step 2: your details ---------- */
+#wrapwrap .o_appointment_attendee_form{margin-top:0}
+#wrapwrap .o_wappointment_wrap .o_appointment .d-sm-flex.mb-3{display:none!important} /* native "Your details" + "Already have an account? Sign in" */
+#wrapwrap .o_wappointment_wrap .o_appointment .small.mb-4.d-sm-none{background:var(--hbap-tint);border-radius:12px;padding:12px 14px;color:var(--hbap-navy)}
+#wrapwrap .o_appointment_attendee_form > .row{margin:0}
+#wrapwrap .o_appointment_attendee_form form.appointment_submit_form{padding:0;row-gap:16px!important}
+#wrapwrap .o_appointment_attendee_form .form-control,#wrapwrap .o_appointment_attendee_form .form-select{min-height:48px;border:1px solid var(--hbap-line2);border-radius:10px;background-color:var(--hbap-cream);
+  color:var(--hbap-navy);font:400 16px/1.4 var(--hbap-text);padding:11px 14px;box-shadow:none;transition:border-color .2s,box-shadow .2s,background-color .2s}
+#wrapwrap .o_appointment_attendee_form textarea.form-control{min-height:110px;resize:vertical}
+#wrapwrap .o_appointment_attendee_form .form-control:focus,#wrapwrap .o_appointment_attendee_form .form-select:focus{border-color:var(--hbap-navy);background-color:#fff;box-shadow:0 0 0 3px rgba(36,46,66,.12);outline:none}
+#wrapwrap .o_appointment_attendee_form .form-control::placeholder{color:#9aa0ab}
+#wrapwrap .o_appointment_attendee_form .hbap-req{color:var(--hbap-red);font-style:normal}
+.hbap-prog{display:flex;align-items:center;gap:12px;margin:0 0 4px;font:600 12.5px/1 var(--hbap-text);color:var(--hbap-mute)}
+.hbap-prog i{flex:1;height:5px;border-radius:5px;background:var(--hbap-sand);overflow:hidden;position:relative}
+.hbap-prog i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--hbap-cta);border-radius:5px;transition:width .3s var(--hbap-ease)}
+/* consent boxes (appointment questions) - same look as the site's gdpr box */
+#wrapwrap .o_appointment_attendee_form .hbap-consent{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:1px solid var(--hbap-line);border-radius:14px;background:var(--hbap-cream)}
+#wrapwrap .o_appointment_attendee_form .hbap-consent > div{margin:0}
+#wrapwrap .o_appointment_attendee_form .hbap-consent .form-label{display:none}
+#wrapwrap .o_appointment_attendee_form .hbap-consent .checkbox-group{display:block!important}
+#wrapwrap .o_appointment_attendee_form .hbap-consent .checkbox.form-check{padding:0;margin:0;width:100%}
+#wrapwrap .o_appointment_attendee_form .hbap-consent .checkbox label{display:flex;gap:11px;align-items:flex-start;cursor:pointer;margin:0;font:400 13.5px/1.55 var(--hbap-text);color:#3d4250}
+#wrapwrap .o_appointment_attendee_form .hbap-consent .hbap-cb-t{flex:1;min-width:0}
+#wrapwrap .o_appointment_attendee_form .hbap-consent .form-check-input{flex:0 0 auto;float:none;width:19px;height:19px;margin:1px 0 0;border:1.5px solid #9aa0ab;border-radius:5px;cursor:pointer}
+#wrapwrap .o_appointment_attendee_form .hbap-consent .form-check-input:checked{background-color:var(--hbap-cta);border-color:var(--hbap-cta)}
+#wrapwrap .o_appointment_attendee_form .hbap-consent .form-check-input:focus{box-shadow:0 0 0 3px rgba(245,166,35,.3);border-color:var(--hbap-cta)}
+#wrapwrap .o_appointment_attendee_form .hbap-consent a{color:var(--hbap-navy)!important;font-weight:700;text-decoration:underline}
+#wrapwrap .o_appointment_attendee_form .hbap-consent .form-text{margin:10px 0 0;padding-left:30px;font-size:12px;line-height:1.55;color:var(--hbap-mute)}
+#wrapwrap .o_appointment_attendee_form .hbap-consent .form-text p{margin:0}
+.hbap-err{margin:0;color:var(--hbap-red);font:700 13px/1.4 var(--hbap-text)}
+#wrapwrap .o_appointment_attendee_form .o_appointment_form_confirm_btn{width:100%}
+.hbap-fine{margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--hbap-mute)}
+
+/* ---------- step 3: confirmation ---------- */
+#wrapwrap .o_wappointment_wrap.py-4{padding-top:28px!important}
+#wrapwrap .o_appointment_validation_details{margin:0}
+#wrapwrap .o_appointment_validation_details > .col-md-4{padding-left:0}
+@media (min-width:768px){#wrapwrap .o_appointment_validation_details > .col-md-8{width:calc(66.666% - 12px);margin-right:24px}#wrapwrap .o_appointment_validation_details > .col-md-4{width:calc(33.333% - 12px)}}
+#wrapwrap .o_appointment_validation_details h2{font:700 clamp(26px,3.4vw,34px)/1.15 var(--hbap-head)}
+#wrapwrap .o_appointment_validation_details h2 .oi{color:var(--hbap-cta)!important}
+#wrapwrap .o_appointment_validation_details h4{font:400 17px/1.4 var(--hbap-text);color:var(--hbap-mute)}
+#wrapwrap .o_appointment_validation_details .o_appointment_validation_icon{color:var(--hbap-cta)!important}
+#wrapwrap .o_appointment_validation_details .fw-semibold{color:var(--hbap-navy)}
+#wrapwrap .o_appointment_add_to_calendar_btns .btn{min-height:46px;border:1px solid var(--hbap-line2);border-radius:10px;font-weight:700;color:var(--hbap-navy)}
+#wrapwrap .o_appointment_add_to_calendar_btns .btn:hover{border-color:var(--hbap-cta);background:var(--hbap-tint)!important}
+#wrapwrap .o_appointment_validation_details > .col-md-4 > div{background:#fff;border:1px solid var(--hbap-line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(26,32,48,.06)}
+#wrapwrap .o_appointment_validation_details > .col-md-4 > div.border-top{border-top:1px solid var(--hbap-line)!important;padding-top:20px!important}
+#wrapwrap .o_appointment_validation_details > .col-md-4 h5{font:700 17px/1.3 var(--hbap-head);color:var(--hbap-navy)}
+#wrapwrap .o_appointment_validation_details > .col-md-4 .btn{min-height:44px;border-radius:8px;font:700 12.5px/1 var(--hbap-text);letter-spacing:.08em;text-transform:uppercase}
+#wrapwrap .o_appointment_validation_details > .col-md-4 .btn-light{background:#fff;border:1px solid var(--hbap-line2);color:var(--hbap-navy)}
+#wrapwrap .o_appointment_validation_details > .col-md-4 .btn-danger{background:#fff;border:1px solid rgba(179,38,30,.4);color:var(--hbap-red)}
+#wrapwrap .o_appointment_validation_details > .col-md-4 .btn-danger:hover{background:#fdf1f0}
+.hbap-next{margin:0;padding:18px 20px;border-radius:14px;background:var(--hbap-tint);list-style:none;display:grid;gap:12px}
+.hbap-next li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.55;color:#3d4250}
+.hbap-next li b{flex:0 0 auto;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;border:1.5px solid var(--hbap-gold);color:var(--hbap-cta);font:700 12px/1 var(--hbap-text)}
+.hbap-next a{color:var(--hbap-navy);font-weight:700}
+.hbap-next-h{margin:0 0 10px;font:700 18px/1.3 var(--hbap-head);color:var(--hbap-navy)}
+
+/* ---------- phone ---------- */
+@media (max-width:767px){
+  .hbap-hero{padding:calc(var(--xev-top,84px) + 24px) 16px 22px}
+  .hbap-hero p{font-size:15px}
+  .hbap-steps{gap:6px;margin-top:18px}
+  .hbap-steps li{padding:6px 10px 6px 6px;font-size:10.5px}
+  .hbap-steps li span{display:none}
+  .hbap-steps li.is-on span{display:inline}
+  #wrapwrap .o_wappointment_wrap{padding:16px 0 40px}
+  #wrapwrap .o_wappointment_wrap > .container-lg,#wrapwrap .o_wappointment_wrap > .container{padding-left:16px;padding-right:16px}
+  #wrapwrap .o_wappointment_wrap .o_appointment_details_column{margin-top:16px!important}
+  #wrapwrap .o_wappointment_wrap #calendar .o_day_wrapper:not(.d-none){min-height:38px;margin:2px!important;font-size:14px}
+  #wrapwrap .o_appointment_validation_details > .col-md-4{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){#wrapwrap .o_wappointment_wrap *{transition:none!important}}
+#wrapwrap .o_appointment_details_column .hbap-facts h4{margin:0 0 12px;font:700 19px/1.3 var(--hbap-head);color:var(--hbap-navy)}
+
+/* 3 Dec 2026 (owner, mobile audit): on phones the WhatsApp and back-to-top buttons covered "Confirm my free call" and the
+   calendar; the chat bubble stays and the page gets room at the bottom so the button can scroll clear of it. */
+@media (max-width:640px){
+  html body :is(a.wa-float,button.top-float){display:none!important}
+  html body #wrap main, html body main{padding-bottom:96px}
+}
